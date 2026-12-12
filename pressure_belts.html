@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="पृथ्वी की 7 वायुदाब पेटियाँ, ग्रहीय पवनें (व्यापारिक, पछुआ, ध्रुवीय), डोलड्रम, अश्व अक्षांश, गरजता चालीसा, कोरिऑलिस बल और हैडली-फेरल-ध्रुवीय कोशिकाएँ — होलोग्राम 3D ग्लोब संरचना व परीक्षा क्विज़।" />
+  <meta name="keywords" content="वायुदाब पेटियाँ, Pressure Belts, डोलड्रम, अश्व अक्षांश, गरजता चालीसा, पछुआ पवनें, व्यापारिक पवनें, कोरिऑलिस बल, RAS Geography, UPSC Geography" />
+  <meta name="author" content="Bhawani Shankar" />
+  <link rel="canonical" href="https://shankerb0003-debug.github.io/pressure_belts.html" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5793307297750318" crossorigin="anonymous"></script>
+  <title>वायुदाब पेटियाँ एवं ग्रहीय पवनें — 3D होलोग्राम एटलस (Bhoogol Atlas)</title>
+  <style>
+    :root {
+      --bg: #030916;
+      --panel: #0a1528;
+      --card: #0f1e36;
+      --border: rgba(56, 189, 248, 0.25);
+      --cyan: #22d3ee;
+      --gold: #fbbf24;
+      --rose: #fb7185;
+      --emerald: #34d399;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #0b2545 0%, #030916 65%);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    header {
+      background: rgba(5, 13, 28, 0.92);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(8px);
+    }
+    .brand h1 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #67e8f9, #ffffff, #fde68a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand p { font-size: 0.75rem; color: var(--muted); }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .nav-link {
+      text-decoration: none;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: #cffafe;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .container {
+      max-width: 1260px;
+      margin: 16px auto;
+      padding: 0 14px 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 940px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(15, 30, 54, 0.7);
+    }
+    .panel-head h2 { font-size: 0.96rem; font-weight: 800; color: #e0f2fe; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.72rem;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; color: #cbd5e1; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    .svg-wrap {
+      padding: 12px;
+      background: radial-gradient(circle at 50% 50%, #09223f 0%, #040d1d 75%);
+    }
+    svg { width: 100%; height: auto; display: block; }
+    .belt-zone { cursor: pointer; transition: opacity 0.2s, filter 0.2s; }
+    .belt-zone:hover { filter: brightness(1.25); }
+    .belt-zone.active {
+      stroke: #ffffff !important;
+      stroke-width: 2.8px !important;
+      filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.9));
+    }
+    .wind-arrow {
+      stroke-dasharray: 7 5;
+      animation: windFlow 1.6s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes windFlow {
+      to { stroke-dashoffset: -24; }
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: rgba(7, 17, 34, 0.85);
+    }
+    .pill-btn {
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: #0f1e36;
+      color: #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: #0891b2;
+      color: #fff;
+      border-color: #67e8f9;
+    }
+
+    .inspector-body { padding: 15px; display: flex; flex-direction: column; gap: 11px; }
+    .title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .spot-title { font-size: 1.12rem; font-weight: 800; color: #f8fafc; }
+    .spot-sub { font-size: 0.77rem; color: var(--cyan); font-weight: 700; margin-top: 2px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .tag-high { background: rgba(251, 191, 36, 0.16); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); }
+    .tag-low { background: rgba(251, 113, 133, 0.16); color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.45); }
+    .tag-cause { background: rgba(52, 211, 153, 0.14); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.4); }
+
+    .speak-btn {
+      background: linear-gradient(135deg, #0891b2, #0f766e);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .speak-btn.speaking { background: #dc2626; }
+
+    .fact-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--card);
+    }
+    .fact-card.highlight {
+      background: rgba(251, 191, 36, 0.08);
+      border-color: rgba(251, 191, 36, 0.38);
+    }
+    .fact-label { font-size: 0.73rem; font-weight: 800; color: var(--cyan); margin-bottom: 3px; }
+    .fact-card.highlight .fact-label { color: var(--gold); }
+    .fact-text { font-size: 0.84rem; color: #e2e8f0; }
+
+    /* Bottom Exam Notes & Full Quiz Section */
+    .full-section {
+      max-width: 1260px;
+      margin: 0 auto 30px;
+      padding: 0 14px;
+      display: grid;
+      gap: 16px;
+    }
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+      padding: 16px;
+    }
+    .note-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+    }
+    .note-box h3 { font-size: 0.92rem; color: #67e8f9; margin-bottom: 6px; }
+    .note-box ul { padding-left: 18px; font-size: 0.82rem; color: #cbd5e1; display: grid; gap: 4px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th { background: #132847; color: #67e8f9; font-weight: 700; }
+    td { color: #e2e8f0; }
+
+    .quiz-wrap { padding: 16px; display: grid; gap: 14px; }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+    }
+    .q-title { font-size: 0.86rem; font-weight: 700; color: #f8fafc; margin-bottom: 8px; }
+    .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 7px; }
+    .q-opt {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #0a1528;
+      color: #e2e8f0;
+      font-size: 0.79rem;
+      cursor: pointer;
+    }
+    .q-opt.correct { background: rgba(22, 163, 74, 0.25); border-color: #4ade80; color: #bbf7d0; font-weight: 700; }
+    .q-opt.wrong { background: rgba(220, 38, 38, 0.25); border-color: #f87171; color: #fecaca; }
+    .q-exp { font-size: 0.76rem; color: #fde68a; margin-top: 7px; display: none; }
+    .q-exp.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>🌐 पृथ्वी की वायुदाब पेटियाँ व ग्रहीय पवनें — 3D होलोग्राम एटलस</h1>
+      <p>7 वायुदाब पेटियाँ • व्यापारिक, पछुआ व ध्रुवीय पवनें • कोरिऑलिस बल व त्रि-कोशिकीय मॉडल (UPSC / RAS / RPSC)</p>
+    </div>
+    <div class="nav-actions">
+      <a class="nav-link" href="index.html">🏠 मुख्य एटलस</a>
+      <a class="nav-link" href="rajasthan_forts.html">🏰 दुर्ग</a>
+      <a class="nav-link" href="rajasthan_rivers.html">🌊 नदियाँ</a>
+      <a class="nav-link" href="privacy.html">🔒 गोपनीयता</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Left: Interactive Hologram Globe -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>🌍 3D होलोग्राम ग्लोब — किसी भी पेटी पर क्लिक करें</h2>
+        <div class="legend">
+          <span class="leg-item"><span class="dot" style="background:#fb7185;"></span> निम्न दाब (LP)</span>
+          <span class="leg-item"><span class="dot" style="background:#fbbf24;"></span> उच्च दाब (HP)</span>
+          <span class="leg-item"><span class="dot" style="background:#22d3ee;"></span> पवन दिशा</span>
+        </div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 700 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="पृथ्वी की सात वायुदाब पेटियाँ और ग्रहीय पवनें">
+          <defs>
+            <radialGradient id="globeGrad" cx="45%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="#164e63" />
+              <stop offset="65%" stop-color="#0c2d48" />
+              <stop offset="100%" stop-color="#051326" />
+            </radialGradient>
+            <clipPath id="globeClip">
+              <circle cx="310" cy="270" r="218" />
+            </clipPath>
+            <marker id="arrowCyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+            </marker>
+            <marker id="arrowGold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fde047" />
+            </marker>
+          </defs>
+
+          <!-- Hologram Outer HUD Rings -->
+          <circle cx="310" cy="270" r="248" fill="none" stroke="rgba(34,211,238,0.22)" stroke-width="1.5" stroke-dasharray="8 6" />
+          <circle cx="310" cy="270" r="232" fill="none" stroke="rgba(251,191,36,0.2)" stroke-width="1" />
+
+          <!-- Earth Sphere -->
+          <circle cx="310" cy="270" r="218" fill="url(#globeGrad)" stroke="#38bdf8" stroke-width="2.5" />
+
+          <!-- Pressure Belts inside Clipped Globe -->
+          <g clip-path="url(#globeClip)">
+            <!-- 1. North Polar High (90N to 75N -> y: 52..98) -->
+            <rect class="belt-zone" data-id="polar_high" x="80" y="52" width="460" height="46" fill="rgba(251,191,36,0.38)" stroke="rgba(251,191,36,0.75)" stroke-width="1" />
+            <!-- 2. North Sub-Polar Low (60-65N -> y: 98..148) -->
+            <rect class="belt-zone" data-id="subpolar_low" x="80" y="98" width="460" height="50" fill="rgba(251,113,133,0.34)" stroke="rgba(251,113,133,0.75)" stroke-width="1" />
+            <!-- 3. North Sub-Tropical High (30-35N -> y: 148..208) -->
+            <rect class="belt-zone" data-id="subtropical_high" x="80" y="148" width="460" height="60" fill="rgba(251,191,36,0.34)" stroke="rgba(251,191,36,0.75)" stroke-width="1" />
+            <!-- 4. Equatorial Low (0 to 5-10 N/S -> y: 242..298) -->
+            <rect class="belt-zone active" data-id="equatorial_low" x="80" y="242" width="460" height="56" fill="rgba(251,113,133,0.45)" stroke="#ffffff" stroke-width="2" />
+            <!-- 5. South Sub-Tropical High (30-35S -> y: 332..392) -->
+            <rect class="belt-zone" data-id="subtropical_high" x="80" y="332" width="460" height="60" fill="rgba(251,191,36,0.34)" stroke="rgba(251,191,36,0.75)" stroke-width="1" />
+            <!-- 6. South Sub-Polar Low (60-65S -> y: 392..442) -->
+            <rect class="belt-zone" data-id="subpolar_low" x="80" y="392" width="460" height="50" fill="rgba(251,113,133,0.34)" stroke="rgba(251,113,133,0.75)" stroke-width="1" />
+            <!-- 7. South Polar High (90S -> y: 442..490) -->
+            <rect class="belt-zone" data-id="polar_high" x="80" y="442" width="460" height="48" fill="rgba(251,191,36,0.38)" stroke="rgba(251,191,36,0.75)" stroke-width="1" />
+
+            <!-- Wind Zones (Trade Winds & Westerlies bands) -->
+            <rect class="belt-zone" data-id="trade_winds" x="80" y="208" width="460" height="34" fill="rgba(34,211,238,0.14)" />
+            <rect class="belt-zone" data-id="trade_winds" x="80" y="298" width="460" height="34" fill="rgba(34,211,238,0.14)" />
+
+            <!-- Longitude Wireframe -->
+            <ellipse cx="310" cy="270" rx="75" ry="218" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
+            <ellipse cx="310" cy="270" rx="150" ry="218" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
+            <line x1="310" y1="52" x2="310" y2="488" stroke="rgba(148,163,184,0.25)" stroke-width="1" />
+            <!-- Equator Line -->
+            <line x1="90" y1="270" x2="530" y2="270" stroke="#fde047" stroke-width="1.6" stroke-dasharray="5 4" />
+
+            <!-- Animated Wind Arrows -->
+            <!-- Polar Easterlies North (NE -> SW) -->
+            <line class="wind-arrow" x1="255" y1="78" x2="215" y2="108" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrowCyan)" />
+            <line class="wind-arrow" x1="385" y1="78" x2="345" y2="108" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrowCyan)" />
+            <!-- Westerlies North (SW -> NE) -->
+            <line class="wind-arrow" x1="210" y1="168" x2="255" y2="132" stroke="#fde047" stroke-width="2.6" marker-end="url(#arrowGold)" />
+            <line class="wind-arrow" x1="340" y1="168" x2="385" y2="132" stroke="#fde047" stroke-width="2.6" marker-end="url(#arrowGold)" />
+            <!-- Trade Winds North (NE -> SW) -->
+            <line class="wind-arrow" x1="255" y1="204" x2="215" y2="244" stroke="#22d3ee" stroke-width="2.8" marker-end="url(#arrowCyan)" />
+            <line class="wind-arrow" x1="385" y1="204" x2="345" y2="244" stroke="#22d3ee" stroke-width="2.8" marker-end="url(#arrowCyan)" />
+            <!-- Trade Winds South (SE -> NW) -->
+            <line class="wind-arrow" x1="255" y1="336" x2="215" y2="296" stroke="#22d3ee" stroke-width="2.8" marker-end="url(#arrowCyan)" />
+            <line class="wind-arrow" x1="385" y1="336" x2="345" y2="296" stroke="#22d3ee" stroke-width="2.8" marker-end="url(#arrowCyan)" />
+            <!-- Westerlies South (NW -> SE) -->
+            <line class="wind-arrow" x1="210" y1="372" x2="255" y2="408" stroke="#fde047" stroke-width="2.6" marker-end="url(#arrowGold)" />
+            <line class="wind-arrow" x1="340" y1="372" x2="385" y2="408" stroke="#fde047" stroke-width="2.6" marker-end="url(#arrowGold)" />
+            <!-- Polar Easterlies South (SE -> NW) -->
+            <line class="wind-arrow" x1="255" y1="462" x2="215" y2="432" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrowCyan)" />
+            <line class="wind-arrow" x1="385" y1="462" x2="345" y2="432" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrowCyan)" />
+
+            <!-- Belt Text Labels inside Globe -->
+            <text x="310" y="74" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fef08a">ध्रुवीय उच्च दाब (90° N)</text>
+            <text x="310" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffe4e6">उपध्रुवीय निम्न दाब (60°–65° N)</text>
+            <text x="310" y="182" text-anchor="middle" font-size="12" font-weight="800" fill="#fef08a">उपोष्ण उच्च दाब • अश्व अक्षांश (30°–35° N)</text>
+            <text x="310" y="229" text-anchor="middle" font-size="11" font-weight="700" fill="#a5f3fc">↙ उत्तरी व्यापारिक पवनें</text>
+            <text x="310" y="266" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">विषुवतरेखीय निम्न दाब • डोलड्रम (0°–5°)</text>
+            <text x="310" y="319" text-anchor="middle" font-size="11" font-weight="700" fill="#a5f3fc">↖ दक्षिणी व्यापारिक पवनें</text>
+            <text x="310" y="365" text-anchor="middle" font-size="12" font-weight="800" fill="#fef08a">उपोष्ण उच्च दाब • अश्व अक्षांश (30°–35° S)</text>
+            <text x="310" y="420" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffe4e6">उपध्रुवीय निम्न दाब (60°–65° S)</text>
+            <text x="310" y="468" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fef08a">ध्रुवीय उच्च दाब (90° S)</text>
+          </g>
+
+          <!-- Right Side: Tri-Cellular Meridional Circulation (Hadley, Ferrel, Polar Cells) -->
+          <g transform="translate(555, 65)">
+            <rect x="0" y="0" width="132" height="225" rx="10" fill="rgba(15,30,54,0.85)" stroke="rgba(56,189,248,0.35)" />
+            <text x="66" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="#67e8f9">त्रि-कोशिकीय मॉडल</text>
+
+            <!-- Polar Cell -->
+            <rect class="belt-zone" data-id="cells" x="10" y="32" width="112" height="48" rx="6" fill="rgba(251,191,36,0.12)" stroke="rgba(251,191,36,0.45)" />
+            <text x="66" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fde68a">ध्रुवीय कोशिका</text>
+            <text x="66" y="68" text-anchor="middle" font-size="9.5" fill="#cbd5e1">(60°–90°)</text>
+
+            <!-- Ferrel Cell -->
+            <rect class="belt-zone" data-id="cells" x="10" y="90" width="112" height="52" rx="6" fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.45)" />
+            <text x="66" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a5f3fc">फेरल कोशिका</text>
+            <text x="66" y="128" text-anchor="middle" font-size="9.5" fill="#cbd5e1">(30°–60°)</text>
+
+            <!-- Hadley Cell -->
+            <rect class="belt-zone" data-id="cells" x="10" y="152" width="112" height="58" rx="6" fill="rgba(251,113,133,0.14)" stroke="rgba(251,113,133,0.45)" />
+            <text x="66" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fecdd3">हैडली कोशिका</text>
+            <text x="66" y="193" text-anchor="middle" font-size="9.5" fill="#cbd5e1">(0°–30°)</text>
+          </g>
+
+          <!-- Roaring Forties Callout -->
+          <g class="belt-zone" data-id="westerlies" transform="translate(555, 315)">
+            <rect x="0" y="0" width="132" height="105" rx="10" fill="rgba(251,191,36,0.1)" stroke="rgba(251,191,36,0.45)" />
+            <text x="66" y="20" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fde047">💨 दक्षिणी पछुआ</text>
+            <text x="66" y="40" text-anchor="middle" font-size="10" fill="#f8fafc">40° S: गरजता चालीसा</text>
+            <text x="66" y="60" text-anchor="middle" font-size="10" fill="#f8fafc">50° S: प्रचंड पचासा</text>
+            <text x="66" y="80" text-anchor="middle" font-size="10" fill="#f8fafc">60° S: चीखता साठा</text>
+            <text x="66" y="96" text-anchor="middle" font-size="9" fill="#94a3b8">(क्लिक कर पढ़ें)</text>
+          </g>
+
+          <!-- Coriolis Force Callout -->
+          <g class="belt-zone" data-id="coriolis" transform="translate(555, 430)">
+            <rect x="0" y="0" width="132" height="72" rx="10" fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.5)" />
+            <text x="66" y="21" text-anchor="middle" font-size="10.5" font-weight="800" fill="#67e8f9">🌀 कोरिऑलिस बल</text>
+            <text x="66" y="40" text-anchor="middle" font-size="9.5" fill="#e2e8f0">0° पर शून्य • 90° पर अधिकतम</text>
+            <text x="66" y="58" text-anchor="middle" font-size="9.5" fill="#fde68a">फेरल का नियम (क्लिक करें)</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="quick-pills" id="quickPills"></div>
+    </section>
+
+    <!-- Right: Inspector -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>📖 पेटी व पवन का पूरा परीक्षा विवरण</h2>
+      </div>
+      <div class="inspector-body" id="inspectorBody"></div>
+    </section>
+  </main>
+
+  <!-- Exam Comparison Table & Deep Facts -->
+  <section class="full-section">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>📊 परीक्षा के लिए एक नज़र में तुलना तालिका (सभी 7 पेटियाँ व उत्पत्ति का कारण)</h2>
+      </div>
+      <div style="padding:14px; overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>वायुदाब पेटी</th>
+              <th>अक्षांशीय विस्तार</th>
+              <th>दाब प्रकार</th>
+              <th>उत्पत्ति का कारण</th>
+              <th>प्रमुख विशेषता / उपनाम</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. विषुवतरेखीय निम्न दाब</strong></td>
+              <td>0° से 5°/10° उत्तर व दक्षिण</td>
+              <td>निम्न दाब (Low)</td>
+              <td><strong>तापीय (Thermally Induced)</strong> — अधिक ताप से हवा ऊपर उठती है</td>
+              <td>डोलड्रम (Doldrum), शांत पेटी, ITCZ क्षेत्र, संवहनीय वर्षा</td>
+            </tr>
+            <tr>
+              <td><strong>2. उपोष्ण उच्च दाब (N व S)</strong></td>
+              <td>30° से 35° उत्तर व दक्षिण</td>
+              <td>उच्च दाब (High)</td>
+              <td><strong>गतिक (Dynamically Induced)</strong> — हवा का अवतलन (Sinking)</td>
+              <td>अश्व अक्षांश (Horse Latitudes), विश्व के प्रमुख उष्ण मरुस्थल यहीं</td>
+            </tr>
+            <tr>
+              <td><strong>3. उपध्रुवीय निम्न दाब (N व S)</strong></td>
+              <td>60° से 65° उत्तर व दक्षिण</td>
+              <td>निम्न दाब (Low)</td>
+              <td><strong>गतिक (Dynamically Induced)</strong> — पृथ्वी का घूर्णन व वाताग्र</td>
+              <td>शीतोष्ण चक्रवात व ध्रुवीय वाताग्र (Polar Front) निर्माण</td>
+            </tr>
+            <tr>
+              <td><strong>4. ध्रुवीय उच्च दाब (N व S)</strong></td>
+              <td>85° से 90° उत्तर व दक्षिण</td>
+              <td>उच्च दाब (High)</td>
+              <td><strong>तापीय (Thermally Induced)</strong> — अत्यधिक ठंड से भारी हवा</td>
+              <td>ध्रुवीय पूर्वी पवनें (Polar Easterlies) यहीं से चलती हैं</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-box">
+          <h3>🌀 कोरिऑलिस बल व फेरल का नियम</h3>
+          <ul>
+            <li><strong>कोरिऑलिस बल:</strong> पृथ्वी के घूर्णन (Rotation) के कारण पवनों की दिशा में विक्षेपण होता है।</li>
+            <li><strong>फेरल का नियम:</strong> उत्तरी गोलार्द्ध में पवनें अपनी <strong>दाईं ओर (Right)</strong> और दक्षिणी गोलार्द्ध में अपनी <strong>बाईं ओर (Left)</strong> मुड़ जाती हैं।</li>
+            <li>विषुवत रेखा (0°) पर कोरिऑलिस बल <strong>शून्य (0)</strong> तथा ध्रुवों (90°) पर <strong>अधिकतम</strong> होता है।</li>
+          </ul>
+        </div>
+        <div class="note-box">
+          <h3>🌬️ बायस बैलेट नियम व पवन वेग</h3>
+          <ul>
+            <li><strong>बायस बैलेट नियम:</strong> यदि उत्तरी गोलार्द्ध में पवन की ओर पीठ करके खड़े हों, तो <strong>निम्न दाब बाईं ओर</strong> तथा उच्च दाब दाईं ओर होता है।</li>
+            <li>पवनें हमेशा <strong>उच्च दाब (High) से निम्न दाब (Low)</strong> की ओर चलती हैं।</li>
+            <li>वायुदाब मापने का यंत्र: <strong>बैरोमीटर</strong> (इकाई: मिलीबार / हेक्टोपास्कल); समदाब रेखाएँ: <strong>आइसोबार (Isobar)</strong>।</li>
+          </ul>
+        </div>
+        <div class="note-box">
+          <h3>🏜️ मरुस्थल व 30° अक्षांश संबंध</h3>
+          <ul>
+            <li>उपोष्ण उच्च दाब पेटी (20°–35°) में हवा ऊपर से नीचे उतरती है, जिससे बादल नहीं बनते।</li>
+            <li>इसीलिए सहारा, थार, अरब, अटाकामा, कालाहारी और ऑस्ट्रेलिया के महान मरुस्थल महाद्वीपों के <strong>पश्चिमी भाग</strong> में पाए जाते हैं।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10-Question Exam Quiz -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>🎯 प्रतियोगी परीक्षा प्रश्नोत्तरी (10 महत्वपूर्ण प्रश्न — UPSC / RAS / RPSC)</h2>
+        <span id="scoreBadge" style="font-size:0.8rem;font-weight:800;color:#fde047;">स्कोर: 0 / 10</span>
+      </div>
+      <div class="quiz-wrap" id="quizWrap"></div>
+    </div>
+  </section>
+
+  <script>
+    const BELT_DATA = [
+      {
+        id: 'equatorial_low',
+        pill: 'विषुवतरेखीय निम्न दाब (डोलड्रम)',
+        title: 'विषुवतरेखीय निम्न वायुदाब पेटी (Equatorial Low)',
+        sub: 'अक्षांश: 0° से 5° (कहीं-कहीं 10°) उत्तर एवं दक्षिण',
+        pressureType: 'निम्न दाब (Low Pressure)',
+        isHigh: false,
+        cause: 'तापीय कारण (Thermally Induced)',
+        winds: 'उत्तरी एवं दक्षिणी व्यापारिक पवनें (Trade Winds) दोनों ओर से आकर यहाँ मिलती हैं (ITCZ — अंतःउष्णकटिबंधीय अभिसरण क्षेत्र)।',
+        mechanism: 'सूर्य की सीधी किरणों के कारण वर्षभर अत्यधिक तापमान रहता है। हवा गर्म होकर हल्की होती है और ऊपर उठती है (संवहनीय धाराएँ), जिससे धरातल पर निम्न वायुदाब बन जाता है।',
+        examFacts: '1) इसे "डोलड्रम" (Doldrum) या "शांत पेटी" कहते हैं क्योंकि क्षैतिज पवनें बहुत धीमी होती हैं। 2) यहाँ प्रतिदिन दोपहर बाद मूसलाधार संवहनीय वर्षा होती है। 3) 0° पर कोरिऑलिस बल शून्य होने से यहाँ उष्णकटिबंधीय चक्रवात नहीं बनते।'
+      },
+      {
+        id: 'subtropical_high',
+        pill: 'उपोष्ण उच्च दाब (अश्व अक्षांश)',
+        title: 'उपोष्णकटिबंधीय उच्च वायुदाब पेटी (Sub-tropical High)',
+        sub: 'अक्षांश: 30° से 35° उत्तर एवं दक्षिण (दोनों गोलार्द्ध)',
+        pressureType: 'उच्च दाब (High Pressure)',
+        isHigh: true,
+        cause: 'गतिक कारण (Dynamically Induced)',
+        winds: 'यहाँ से पवनें दो दिशाओं में चलती हैं: भूमध्य रेखा की ओर "व्यापारिक पवनें" तथा ध्रुवों की ओर "पछुआ पवनें"।',
+        mechanism: 'विषुवत रेखा से ऊपर उठी हवा क्षोभसीमा से टकराकर 30°–35° अक्षांशों पर नीचे उतरती (अवतलन/Subsidence) है। हवा के नीचे बैठने से उच्च दाब बनता है और मौसम शुष्क रहता है।',
+        examFacts: '1) इसे "अश्व अक्षांश" (Horse Latitudes) कहते हैं—प्राचीन काल में शांत समुद्र के कारण नाविक जहाज हल्का करने हेतु घोड़े समुद्र में फेंक देते थे। 2) विश्व के अधिकांश उष्ण मरुस्थल (सहारा, थार, अटाकामा) इसी पेटी में हैं।'
+      },
+      {
+        id: 'subpolar_low',
+        pill: 'उपध्रुवीय निम्न दाब',
+        title: 'उपध्रुवीय निम्न वायुदाब पेटी (Sub-polar Low)',
+        sub: 'अक्षांश: 60° से 65° उत्तर एवं दक्षिण',
+        pressureType: 'निम्न दाब (Low Pressure)',
+        isHigh: false,
+        cause: 'गतिक कारण (Dynamically Induced)',
+        winds: 'यहाँ उपोष्ण पेटी से आने वाली गर्म "पछुआ पवनें" और ध्रुवों से आने वाली ठंडी "ध्रुवीय पवनें" आपस में टकराती हैं।',
+        mechanism: 'अत्यधिक ठंड होने के बावजूद पृथ्वी के घूर्णन के अपकेंद्री बल (Centrifugal Force) तथा गर्म-ठंडी हवाओं के टकराव से हवा ऊपर उठती है, जिससे निम्न दाब क्षेत्र बनता है।',
+        examFacts: '1) यहाँ गर्म पछुआ व ठंडी ध्रुवीय हवाओं के मिलने से "ध्रुवीय वाताग्र" (Polar Front) बनता है। 2) यही पेटी शीतोष्ण कटिबंधीय चक्रवातों (Temperate Cyclones) की जन्मस्थली है।'
+      },
+      {
+        id: 'polar_high',
+        pill: 'ध्रुवीय उच्च दाब',
+        title: 'ध्रुवीय उच्च वायुदाब पेटी (Polar High)',
+        sub: 'अक्षांश: 85° से 90° उत्तर एवं दक्षिण (दोनों ध्रुव)',
+        pressureType: 'उच्च दाब (High Pressure)',
+        isHigh: true,
+        cause: 'तापीय कारण (Thermally Induced)',
+        winds: 'यहाँ से ठंडी और शुष्क "ध्रुवीय पूर्वी पवनें" (Polar Easterlies) 60°–65° उपध्रुवीय निम्न दाब की ओर चलती हैं।',
+        mechanism: 'सूर्य की तिरछी किरणों व बर्फ़ से ढके रहने के कारण यहाँ वर्षभर कठोर ठंड रहती है। ठंडी हवा भारी होकर नीचे बैठती है, जिससे स्थायी उच्च वायुदाब बना रहता है।',
+        examFacts: '1) उत्तरी ध्रुव और दक्षिणी ध्रुव (अंटार्कटिका) पर तापीय कारण से उच्च दाब बनता है। 2) ध्रुवीय पवनों की दिशा उत्तरी गोलार्द्ध में उत्तर-पूर्व से दक्षिण-पश्चिम होती है।'
+      },
+      {
+        id: 'trade_winds',
+        pill: 'व्यापारिक पवनें (Trade Winds)',
+        title: 'व्यापारिक / सन्मार्गी पवनें (Trade Winds)',
+        sub: '30°–35° (उपोष्ण उच्च दाब) → 0°–5° (विषुवत निम्न दाब)',
+        pressureType: 'उच्च दाब से निम्न दाब',
+        isHigh: true,
+        cause: 'कोरिऑलिस बल + दाब प्रवणता',
+        winds: 'उत्तरी गोलार्द्ध: उत्तर-पूर्व से दक्षिण-पश्चिम (NE Trade) • दक्षिणी गोलार्द्ध: दक्षिण-पूर्व से उत्तर-पश्चिम (SE Trade)।',
+        mechanism: 'जर्मन शब्द "Trade" का अर्थ "निश्चित पथ" (Track) है। वर्षभर एक ही दिशा में लगातार बहने के कारण प्राचीन व्यापारिक जलपोतों को इनसे मदद मिलती थी।',
+        examFacts: '1) यह महाद्वीपों के पूर्वी भाग में वर्षा करती हैं और पश्चिमी भाग को शुष्क रखती हैं। 2) भारत का दक्षिण-पश्चिम मानसून वास्तव में दक्षिणी व्यापारिक पवनों का ही विषुवत रेखा पार करके दाईं ओर मुड़ना है।'
+      },
+      {
+        id: 'westerlies',
+        pill: 'पछुआ पवनें व गरजता चालीसा',
+        title: 'पछुआ पवनें (Westerlies) एवं दक्षिणी गोलार्द्ध के उपनाम',
+        sub: '30°–35° (उपोष्ण उच्च दाब) → 60°–65° (उपध्रुवीय निम्न दाब)',
+        pressureType: 'उच्च दाब से निम्न दाब',
+        isHigh: true,
+        cause: 'फेरल के नियम से विक्षेपित',
+        winds: 'उत्तरी गोलार्द्ध: दक्षिण-पश्चिम से उत्तर-पूर्व (SW → NE) • दक्षिणी गोलार्द्ध: उत्तर-पश्चिम से दक्षिण-पूर्व (NW → SE)।',
+        mechanism: 'दक्षिणी गोलार्द्ध में स्थल भाग कम और महासागर अधिक होने से घर्षण बहुत कम होता है, इसलिए ये पवनें अत्यधिक तेज़ व प्रचंड वेग से चलती हैं।',
+        examFacts: 'दक्षिणी गोलार्द्ध में इनके प्रसिद्ध नाम (अत्यंत महत्वपूर्ण): 40° S पर "गरजता चालीसा" (Roaring Forties), 50° S पर "प्रचंड पचासा" (Furious Fifties), और 60° S पर "चीखता/साठा साठा" (Shrieking Sixties)।'
+      },
+      {
+        id: 'coriolis',
+        pill: 'कोरिऑलिस बल व फेरल नियम',
+        title: 'कोरिऑलिस बल एवं फेरल का नियम (Coriolis Force)',
+        sub: 'खोज: जी. जी. कोरिऑलिस (1835) • पृथ्वी के घूर्णन से उत्पन्न आभासी बल',
+        pressureType: 'दिशा विक्षेपण बल',
+        isHigh: true,
+        cause: 'पृथ्वी का पश्चिम से पूर्व घूर्णन',
+        winds: 'उत्तरी गोलार्द्ध में पवनें अपनी दाईं ओर (Clockwise) तथा दक्षिणी गोलार्द्ध में अपनी बाईं ओर (Anti-clockwise) मुड़ जाती हैं (फेरल का नियम)।',
+        mechanism: 'यह कोई वास्तविक धक्का नहीं बल्कि पृथ्वी के अपनी धुरी पर घूमने के कारण उत्पन्न आभासी (Apparent) बल है। 0° विषुवत रेखा पर इसका मान शून्य (0) होता है और ध्रुवों (90°) की ओर जाने पर लगातार बढ़कर अधिकतम हो जाता है।',
+        examFacts: '1) पवन का वेग जितना अधिक होगा, कोरिऑलिस बल उतना ही अधिक होगा। 2) 0° पर शून्य होने से ही 0°–5° अक्षांशों में उष्णकटिबंधीय चक्रवात नहीं बनते। 3) महासागरीय धाराओं की दिशा भी इसी बल से प्रभावित होती है।'
+      },
+      {
+        id: 'cells',
+        pill: 'हैडली, फेरल व ध्रुवीय कोशिकाएँ',
+        title: 'त्रि-कोशिकीय वायु परिसंचरण (Tri-cellular Model)',
+        sub: '0° से 90° तक ऊर्ध्वाधर वायु चक्र',
+        pressureType: 'आरोहण एवं अवतलन चक्र',
+        isHigh: false,
+        cause: 'ऊर्जा संतुलन व कोरिऑलिस बल',
+        winds: '1) हैडली कोशिका (0°–30°) 2) फेरल कोशिका (30°–60°) 3) ध्रुवीय कोशिका (60°–90°)।',
+        mechanism: 'हैडली और ध्रुवीय कोशिकाएँ तापीय रूप से प्रेरित (Thermally direct) हैं, जबकि बीच की फेरल कोशिका गतिक रूप से प्रेरित (Thermally indirect) है।',
+        examFacts: 'UPSC/RAS प्रश्न: विषुवत रेखा से उठी हवा 30° पर उतरती है—यह चक्र "हैडली कोशिका" (Hadley Cell) कहलाता है।'
+      }
+    ];
+
+    const QUIZ = [
+      {
+        q: '1. पृथ्वी पर कुल कितनी स्थायी वायुदाब पेटियाँ पाई जाती हैं?',
+        opts: ['5 पेटियाँ', '7 पेटियाँ', '4 पेटियाँ', '9 पेटियाँ'],
+        ans: 1,
+        exp: 'कुल 7 स्थायी वायुदाब पेटियाँ हैं: 1 विषुवत निम्न, 2 उपोष्ण उच्च, 2 उपध्रुवीय निम्न और 2 ध्रुवीय उच्च।'
+      },
+      {
+        q: '2. "डोलड्रम" (Doldrum) या शांत पेटी किस वायुदाब पेटी को कहा जाता है?',
+        opts: ['उपोष्ण उच्च दाब', 'उपध्रुवीय निम्न दाब', 'विषुवतरेखीय निम्न दाब', 'ध्रुवीय उच्च दाब'],
+        ans: 2,
+        exp: '0° से 5° उत्तर-दक्षिण की विषुवतरेखीय निम्न दाब पेटी को डोलड्रम कहते हैं।'
+      },
+      {
+        q: '3. "अश्व अक्षांश" (Horse Latitudes) किन अक्षांशों के बीच स्थित हैं?',
+        opts: ['0°–5°', '30°–35°', '60°–65°', '80°–90°'],
+        ans: 1,
+        exp: 'दोनों गोलार्द्धों में 30°–35° उपोष्णकटिबंधीय उच्च वायुदाब पेटी को अश्व अक्षांश कहते हैं।'
+      },
+      {
+        q: '4. इनमें से कौन-सी वायुदाब पेटी "तापीय कारण" (Thermally Induced) से बनती है?',
+        opts: ['उपोष्ण उच्च व उपध्रुवीय निम्न', 'विषुवतरेखीय निम्न व ध्रुवीय उच्च', 'केवल उपध्रुवीय निम्न', 'केवल उपोष्ण उच्च'],
+        ans: 1,
+        exp: 'विषुवतरेखीय निम्न (अत्यधिक गर्मी) और ध्रुवीय उच्च (अत्यधिक ठंड) तापीय कारण से बनती हैं।'
+      },
+      {
+        q: '5. "गरजता चालीसा" (Roaring Forties) किस पवन का नाम है?',
+        opts: ['दक्षिणी गोलार्द्ध की पछुआ पवनें (40° S)', 'उत्तरी व्यापारिक पवनें', 'ध्रुवीय पवनें', 'मानसूनी पवनें'],
+        ans: 0,
+        exp: 'दक्षिणी गोलार्द्ध में जल की अधिकता से 40°S पर पछुआ पवनें तेज़ आवाज़ के साथ चलती हैं।'
+      },
+      {
+        q: '6. फेरल के नियम के अनुसार दक्षिणी गोलार्द्ध में पवनें किस ओर मुड़ती हैं?',
+        opts: ['अपनी दाईं ओर', 'अपनी बाईं ओर', 'सीधी उत्तर की ओर', 'नहीं मुड़तीं'],
+        ans: 1,
+        exp: 'उत्तरी गोलार्द्ध में दाईं ओर तथा दक्षिणी गोलार्द्ध में बाईं ओर मुड़ती हैं।'
+      },
+      {
+        q: '7. विषुवत रेखा (0°) पर कोरिऑलिस बल का मान कितना होता है?',
+        opts: ['अधिकतम', 'शून्य (0)', '50%', 'ऋणात्मक'],
+        ans: 1,
+        exp: '0° पर कोरिऑलिस बल शून्य होता है, इसलिए ठीक भूमध्य रेखा पर उष्णकटिबंधीय चक्रवात नहीं बनते।'
+      },
+      {
+        q: '8. हैडली कोशिका (Hadley Cell) किन अक्षांशों के बीच बनती है?',
+        opts: ['0° से 30°', '30° से 60°', '60° से 90°', '45° से 75°'],
+        ans: 0,
+        exp: 'विषुवत निम्न दाब (0°) से उठी हवा 30° उपोष्ण उच्च दाब पर उतरकर हैडली कोशिका बनाती है।'
+      },
+      {
+        q: '9. शीतोष्ण कटिबंधीय चक्रवातों और ध्रुवीय वाताग्र का निर्माण किस पेटी में होता है?',
+        opts: ['विषुवत निम्न दाब', 'उपोष्ण उच्च दाब', 'उपध्रुवीय निम्न दाब (60°–65°)', 'ध्रुवीय उच्च दाब'],
+        ans: 2,
+        exp: '60°–65° उपध्रुवीय निम्न दाब पेटी में गर्म पछुआ व ठंडी ध्रुवीय हवाओं के मिलने से वाताग्र बनता है।'
+      },
+      {
+        q: '10. मानचित्र पर समान वायुदाब वाले स्थानों को मिलाने वाली रेखा क्या कहलाती है?',
+        opts: ['आइसोथर्म', 'आइसोहाइट', 'आइसोबार (Isobar)', 'आइसोहेल'],
+        ans: 2,
+        exp: 'समान वायुदाब को मिलाने वाली रेखा समदाब रेखा या आइसोबार (Isobar) कहलाती है।'
+      }
+    ];
+
+    let activeId = 'equatorial_low';
+    let score = 0;
+    const answeredSet = new Set();
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      const btn = document.getElementById('speakBtn');
+      if (btn) { btn.classList.remove('speaking'); btn.textContent = '🔊 बोलकर सुनें'; }
+    }
+
+    function speakBelt(b) {
+      const btn = document.getElementById('speakBtn');
+      const note = document.getElementById('voiceNote');
+      if (!('speechSynthesis' in window)) {
+        if (note) { note.textContent = '⚠️ यह ब्राउज़र/पूर्वावलोकन वॉइस को सपोर्ट नहीं करता। Chrome पर खोलने पर यह हिंदी में बोलेगा।'; note.style.display = 'block'; }
+        return;
+      }
+      if (window.speechSynthesis.speaking) { stopSpeech(); return; }
+      window.speechSynthesis.cancel();
+      const text = `${b.title}. ${b.sub}. दाब प्रकार: ${b.pressureType}. कारण: ${b.cause}. पवन व्यवस्था: ${b.winds}. कार्यप्रणाली: ${b.mechanism}. परीक्षा तथ्य: ${b.examFacts}`;
+      const u = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const hiVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('hi')) || voices.find(v => v.lang && v.lang.toLowerCase().includes('in'));
+      if (hiVoice) u.voice = hiVoice;
+      u.lang = 'hi-IN';
+      u.rate = 0.95;
+      let started = false;
+      u.onstart = () => {
+        started = true;
+        if (btn) { btn.classList.add('speaking'); btn.textContent = '⏹️ रोकें'; }
+        if (note) note.style.display = 'none';
+      };
+      u.onend = () => stopSpeech();
+      u.onerror = () => {
+        stopSpeech();
+        if (note) { note.textContent = 'ℹ️ इस पूर्वावलोकन (Canvas) में ऑडियो ब्लॉक हो सकता है; वेबसाइट/Chrome में यह हिंदी में बोलेगा।'; note.style.display = 'block'; }
+      };
+      try {
+        window.speechSynthesis.speak(u);
+        setTimeout(() => {
+          if (!started && note) {
+            note.textContent = 'ℹ️ यदि आवाज़ न आए, तो ध्यान रखें कि Canvas पूर्वावलोकन में ऑडियो सीमित होता है—आपकी लाइव वेबसाइट (Chrome) पर यह बोलकर सुनाएगा।';
+            note.style.display = 'block';
+          }
+        }, 700);
+      } catch (e) {
+        if (note) { note.textContent = 'ℹ️ इस पूर्वावलोकन में ऑडियो उपलब्ध नहीं है; लाइव Chrome में काम करेगा।'; note.style.display = 'block'; }
+      }
+    }
+
+    function renderInspector() {
+      stopSpeech();
+      const b = BELT_DATA.find(x => x.id === activeId) || BELT_DATA[0];
+      const body = document.getElementById('inspectorBody');
+      body.innerHTML = `
+        <div class="title-row">
+          <div>
+            <div class="spot-title">${b.title}</div>
+            <div class="spot-sub">${b.sub}</div>
+            <div class="badge-row">
+              <span class="tag ${b.isHigh ? 'tag-high' : 'tag-low'}">${b.pressureType}</span>
+              <span class="tag tag-cause">${b.cause}</span>
+            </div>
+          </div>
+          <button id="speakBtn" class="speak-btn">🔊 बोलकर सुनें</button>
+        </div>
+        <div id="voiceNote" style="display:none;font-size:0.74rem;color:#fde68a;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.35);padding:6px 10px;border-radius:8px;"></div>
+
+        <div class="fact-card">
+          <div class="fact-label">🌬️ यहाँ कौन-सी पवनें चलती हैं?</div>
+          <div class="fact-text">${b.winds}</div>
+        </div>
+
+        <div class="fact-card">
+          <div class="fact-label">⚙️ बनने की प्रक्रिया (Mechanism)</div>
+          <div class="fact-text">${b.mechanism}</div>
+        </div>
+
+        <div class="fact-card highlight">
+          <div class="fact-label">🎯 परीक्षा विशेष तथ्य (आज तक पूछे गए प्रश्न)</div>
+          <div class="fact-text">${b.examFacts}</div>
+        </div>
+      `;
+      document.getElementById('speakBtn').addEventListener('click', () => speakBelt(b));
+      document.querySelectorAll('.belt-zone').forEach(el => el.classList.toggle('active', el.dataset.id === activeId));
+      document.querySelectorAll('.pill-btn').forEach(el => el.classList.toggle('active', el.dataset.id === activeId));
+    }
+
+    function renderQuiz() {
+      const wrap = document.getElementById('quizWrap');
+      wrap.innerHTML = QUIZ.map((q, qi) => `
+        <div class="q-card" data-qi="${qi}">
+          <div class="q-title">${q.q}</div>
+          <div class="q-opts">
+            ${q.opts.map((o, oi) => `<button class="q-opt" data-qi="${qi}" data-oi="${oi}">${oi + 1}. ${o}</button>`).join('')}
+          </div>
+          <div class="q-exp" id="qexp_${qi}">💡 व्याख्या: ${q.exp}</div>
+        </div>
+      `).join('');
+
+      wrap.addEventListener('click', e => {
+        const btn = e.target.closest('.q-opt');
+        if (!btn) return;
+        const qi = Number(btn.dataset.qi);
+        if (answeredSet.has(qi)) return;
+        answeredSet.add(qi);
+        const oi = Number(btn.dataset.oi);
+        const q = QUIZ[qi];
+        const card = btn.closest('.q-card');
+        card.querySelectorAll('.q-opt').forEach((b, idx) => {
+          if (idx === q.ans) b.classList.add('correct');
+          else if (idx === oi) b.classList.add('wrong');
+        });
+        if (oi === q.ans) score++;
+        document.getElementById('scoreBadge').textContent = `स्कोर: ${score} / ${QUIZ.length}`;
+        document.getElementById(`qexp_${qi}`).classList.add('show');
+      });
+    }
+
+    function init() {
+      const pills = document.getElementById('quickPills');
+      pills.innerHTML = BELT_DATA.map(b => `<button class="pill-btn ${b.id === activeId ? 'active' : ''}" data-id="${b.id}">${b.pill}</button>`).join('');
+      pills.addEventListener('click', e => {
+        const b = e.target.closest('.pill-btn');
+        if (!b) return;
+        activeId = b.dataset.id;
+        renderInspector();
+      });
+      document.querySelectorAll('.belt-zone').forEach(z => {
+        z.addEventListener('click', () => {
+          activeId = z.dataset.id;
+          renderInspector();
+        });
+      });
+      renderInspector();
+      renderQuiz();
+    }
+
+    init();
+  </script>
+</body>
+</html>
