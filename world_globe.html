@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta name="google-adsense-account" content="ca-pub-5793307297750318">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="भूगोल एटलस 3D अंतरिक्ष ग्लोब — विश्व GK, 36 प्रमुख देश, भारत व राजस्थान के पर्वत-चोटियाँ, सूर्य, चंद्रमा और अंतर्राष्ट्रीय अंतरिक्ष स्टेशन (ISS) लाइव मॉडल।">
+  <link rel="canonical" href="https://shankerb0003-debug.github.io/world_globe.html">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5793307297750318" crossorigin="anonymous"></script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>भूगोल एटलस 3D — विश्व GK, देश, भारत व राजस्थान पर्वत-चोटी एवं ISS अंतरिक्ष ग्लोब</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #020612;
+      --panel: rgba(7, 16, 33, 0.92);
+      --border: rgba(56, 189, 248, 0.28);
+      --accent: #0ea5e9;
+      --gold: #fbbf24;
+      --teal: #14b8a6;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
+    }
+
+    #canvas-wrap {
+      position: fixed; inset: 0; z-index: 1;
+      cursor: grab; touch-action: none;
+    }
+    #canvas-wrap:active { cursor: grabbing; }
+
+    /* Top Header */
+    .top-bar {
+      position: fixed; top: 10px; left: 10px; right: 10px; z-index: 20;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px; pointer-events: none;
+    }
+
+    .brand-pill {
+      pointer-events: auto; display: flex; align-items: center; gap: 9px;
+      background: rgba(5, 13, 28, 0.88); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); padding: 6px 12px; border-radius: 14px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand-logo {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; box-shadow: 0 0 14px rgba(14, 165, 233, 0.55); flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 0.9rem; font-weight: 800; line-height: 1.2;
+      background: linear-gradient(90deg, #7dd3fc, #ffffff, #fde68a);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand-sub { font-size: 0.64rem; color: #a5f3fc; font-weight: 500; }
+
+    .controls-pill {
+      pointer-events: auto; display: flex; flex-wrap: wrap; gap: 4px;
+      background: rgba(5, 13, 28, 0.88); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); padding: 5px; border-radius: 13px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .ctrl-btn {
+      border: none; background: transparent; color: #cbd5e1;
+      font-family: inherit; font-size: 0.7rem; font-weight: 700;
+      padding: 5px 9px; border-radius: 8px; cursor: pointer;
+      transition: all 0.18s ease; white-space: nowrap;
+    }
+    .ctrl-btn:hover { background: rgba(56, 189, 248, 0.16); color: #fff; }
+    .ctrl-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #fff; box-shadow: 0 2px 10px rgba(14, 165, 233, 0.45);
+    }
+    .ctrl-btn.toggle-on {
+      background: rgba(251, 191, 36, 0.18); color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    /* Right Panel */
+    .study-panel {
+      position: fixed; top: 72px; right: 10px; bottom: 10px; width: 360px; z-index: 20;
+      background: var(--panel); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 16px;
+      display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 14px 44px rgba(0, 0, 0, 0.7);
+      transition: transform 0.28s ease;
+    }
+    .study-panel.collapsed { transform: translateX(calc(100% + 22px)); }
+
+    .drawer-toggle {
+      position: fixed; bottom: 14px; right: 14px; z-index: 25;
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #fff; border: 1px solid rgba(255, 255, 255, 0.3);
+      font-family: inherit; font-size: 0.76rem; font-weight: 800;
+      padding: 8px 14px; border-radius: 999px; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.5); display: none;
+    }
+
+    /* Detail Card */
+    .detail-box {
+      padding: 12px 13px;
+      background: linear-gradient(145deg, rgba(14, 165, 233, 0.16), rgba(7, 16, 33, 0.96));
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .scope-badge {
+      display: inline-block; font-size: 0.64rem; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 4px;
+    }
+    .b-world { background: rgba(14, 165, 233, 0.22); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.45); }
+    .b-country { background: rgba(168, 85, 247, 0.22); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.45); }
+    .b-india { background: rgba(249, 115, 22, 0.22); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.45); }
+    .b-raj { background: rgba(234, 179, 8, 0.22); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.45); }
+    .b-space { background: rgba(34, 197, 94, 0.22); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
+
+    .detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .detail-box h2 { font-size: 0.98rem; font-weight: 800; color: #fff; line-height: 1.25; }
+    .coord-tag {
+      font-size: 0.64rem; color: #a5f3fc; background: rgba(6, 182, 212, 0.14);
+      padding: 2px 6px; border-radius: 6px; white-space: nowrap; font-weight: 600;
+    }
+    .detail-sub { font-size: 0.7rem; color: #93c5fd; margin: 2px 0 5px; font-weight: 600; }
+    .detail-text { font-size: 0.74rem; line-height: 1.48; color: #e2e8f0; margin-bottom: 6px; }
+    .exam-box {
+      background: rgba(251, 191, 36, 0.11); border-left: 3px solid var(--gold);
+      padding: 5px 8px; border-radius: 0 7px 7px 0;
+      font-size: 0.7rem; line-height: 1.42; color: #fef3c7;
+    }
+
+    /* Search */
+    .search-wrap {
+      padding: 7px 10px 4px; background: rgba(3, 9, 20, 0.65);
+    }
+    .search-input {
+      width: 100%; background: rgba(15, 31, 54, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 8px; color: #fff; font-family: inherit;
+      font-size: 0.74rem; padding: 6px 10px; outline: none;
+    }
+    .search-input:focus { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56,189,248,0.18); }
+    .search-input::placeholder { color: #64748b; }
+
+    /* Tabs */
+    .scope-tabs {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
+      padding: 4px 8px 6px; background: rgba(3, 9, 20, 0.65);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .tab-btn {
+      font-family: inherit; font-size: 0.64rem; font-weight: 700;
+      padding: 5px 2px; border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.7); color: #cbd5e1;
+      cursor: pointer; transition: 0.16s; text-align: center;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      border-color: #38bdf8; color: #fff;
+    }
+
+    /* List */
+    .topic-list {
+      flex: 1; overflow-y: auto; padding: 7px 9px 14px;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .topic-item {
+      background: rgba(15, 31, 54, 0.74);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      border-radius: 9px; padding: 7px 9px; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; transition: 0.16s;
+    }
+    .topic-item:hover { background: rgba(14, 165, 233, 0.18); border-color: rgba(56, 189, 248, 0.45); }
+    .topic-item.active {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.34), rgba(13, 148, 136, 0.24));
+      border-color: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+    }
+    .t-icon {
+      width: 28px; height: 28px; border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0;
+    }
+    .t-info h3 { font-size: 0.77rem; font-weight: 700; color: #f1f5f9; line-height: 1.2; }
+    .t-info p { font-size: 0.65rem; color: #94a3b8; margin-top: 1px; }
+
+    /* Bottom-left Legend */
+    .space-hud {
+      position: fixed; bottom: 10px; left: 10px; z-index: 15;
+      background: rgba(5, 13, 28, 0.8); backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px; padding: 6px 11px;
+      font-size: 0.67rem; color: #cbd5e1;
+      display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none;
+    }
+    .space-hud strong { color: #fde68a; }
+
+    #pinTooltip {
+      position: fixed; z-index: 18; pointer-events: none;
+      background: rgba(5, 13, 28, 0.94); border: 1px solid #38bdf8;
+      color: #fff; font-size: 0.7rem; font-weight: 700;
+      padding: 4px 8px; border-radius: 7px; display: none;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+      transform: translate(-50%, -135%); white-space: nowrap;
+    }
+
+    @media (max-width: 840px) {
+      .study-panel {
+        top: auto; left: 8px; right: 8px; bottom: 8px;
+        width: auto; height: 46vh;
+      }
+      .study-panel.collapsed { transform: translateY(calc(100% + 22px)); }
+      .drawer-toggle { display: inline-flex; align-items: center; gap: 4px; }
+      .space-hud { display: none; }
+      .brand-sub { display: none; }
+      .brand-title { font-size: 0.82rem; }
+      .ctrl-btn { font-size: 0.64rem; padding: 4px 7px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="canvas-wrap"></div>
+  <div id="pinTooltip"></div>
+
+  <header class="top-bar">
+    <div class="brand-pill">
+      <div class="brand-logo">🌍</div>
+      <div>
+        <div class="brand-title">भूगोल एटलस 3D — विश्व, भारत, राजस्थान एवं ISS</div>
+        <div class="brand-sub">भवानी शंकर • सूरतगढ़, राजस्थान • प्राकृतिक + राजनैतिक + सैटेलाइट + अंतरिक्ष</div>
+      </div>
+    </div>
+
+    <div class="controls-pill">
+      <a href="index.html" class="ctrl-btn" style="text-decoration:none; background:rgba(255,255,255,0.12); color:#fff;">🏠 मुख्य पेज</a>
+      <button class="ctrl-btn active" data-mode="physical">⛰️ प्राकृतिक</button>
+      <button class="ctrl-btn" data-mode="political">🗺️ राजनैतिक</button>
+      <button class="ctrl-btn" data-mode="satellite">🛰️ सैटेलाइट</button>
+      <button class="ctrl-btn toggle-on" id="gridBtn">🌐 अक्षांश/पेटियाँ</button>
+      <button class="ctrl-btn toggle-on" id="cloudBtn">☁️ बादल</button>
+      <button class="ctrl-btn" id="issFocusBtn">🚀 ISS स्टेशन</button>
+      <button class="ctrl-btn" id="spinBtn">▶️ घुमाएं</button>
+      <button class="ctrl-btn" id="spaceZoomBtn">🪐 सौरमंडल</button>
+    </div>
+  </header>
+
+  <div class="space-hud">
+    <span>☀️ <strong>सूर्य</strong> (दिन/रात प्रकाश)</span>
+    <span>🚀 <strong>ISS</strong> (अंतरिक्ष स्टेशन)</span>
+    <span>🌙 <strong>चंद्रमा</strong></span>
+    <span>🪐 <strong>ग्रह:</strong> बुध • शुक्र • मंगल • बृहस्पति • शनि</span>
+  </div>
+
+  <button class="drawer-toggle" id="drawerToggleBtn">📚 सूची छुपाएं</button>
+
+  <aside class="study-panel" id="studyPanel">
+    <div class="detail-box">
+      <span class="scope-badge b-raj" id="dBadge">🏰 राजस्थान पर्वत/चोटी</span>
+      <div class="detail-head">
+        <h2 id="dTitle">गुरु शिखर (1,722 मी.)</h2>
+        <span class="coord-tag" id="dCoord">24.6°N, 72.8°E</span>
+      </div>
+      <div class="detail-sub" id="dSub">सिरोही (माउंट आबू) • अरावली पर्वतमाला</div>
+      <p class="detail-text" id="dText">राजस्थान एवं अरावली पर्वतमाला की सर्वोच्च चोटी। यहाँ दत्तात्रेय ऋषि का मंदिर स्थित है।</p>
+      <div class="exam-box" id="dExam"><strong>परीक्षा बिंदु:</strong> कर्नल जेम्स टॉड ने इसे 'संतों का शिखर' कहा। दूसरी: सेर (1597 मी.), तीसरी: देलवाड़ा (1442 मी.)।</div>
+    </div>
+
+    <div class="search-wrap">
+      <input type="text" class="search-input" id="searchInput" placeholder="🔍 खोजें: देश, पर्वत, चोटी, जलसंधि, घास का मैदान..." />
+    </div>
+
+    <div class="scope-tabs">
+      <button class="tab-btn active" data-tab="world">🌍 विश्व GK</button>
+      <button class="tab-btn" data-tab="country">🏳️ देश</button>
+      <button class="tab-btn" data-tab="india">🇮🇳 भारत</button>
+      <button class="tab-btn" data-tab="raj">🏰 राजस्थान</button>
+      <button class="tab-btn" data-tab="space">🚀 ISS</button>
+    </div>
+
+    <div class="topic-list" id="topicList"></div>
+  </aside>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    // =========================================================================
+    // 1. MASTER DATASET: WORLD GK + 45 COUNTRIES + INDIA + RAJASTHAN + SPACE/ISS
+    // =========================================================================
+    const topics = [
+      // -------------------- WORLD GK (Straits, Grasslands, Currents, Deserts, Pressure Belts, Mountains) --------------------
+      { id: "st_gibraltar", scope: "world", icon: "🌊", color: "#0284c7", title: "जिब्राल्टर जलसंधि", sub: "जलसंधि • स्पेन – मोरक्को", lat: 35.95, lon: -5.55, zoom: 2.4,
+        text: "अटलांटिक महासागर को भूमध्य सागर से जोड़ती है तथा यूरोप को अफ्रीका से अलग करती है।",
+        exam: "इसे 'भूमध्य सागर की कुंजी' (Key to the Mediterranean) कहा जाता है।" },
+      { id: "st_bering", scope: "world", icon: "🌊", color: "#0284c7", title: "बेरिंग जलसंधि", sub: "जलसंधि • रूस – अलास्का (USA)", lat: 65.8, lon: -168.9, zoom: 2.6,
+        text: "प्रशांत महासागर व आर्कटिक महासागर को जोड़ती है; एशिया व उत्तरी अमेरिका को अलग करती है।",
+        exam: "अंतर्राष्ट्रीय तिथि रेखा (180° देशांतर) इसी के समानांतर गुज़रती है।" },
+      { id: "st_malacca", scope: "world", icon: "🌊", color: "#0284c7", title: "मलक्का जलसंधि", sub: "जलसंधि • मलेशिया – सुमात्रा", lat: 2.5, lon: 101.2, zoom: 2.45,
+        text: "अंडमान सागर (हिंद महासागर) को दक्षिण चीन सागर (प्रशांत) से जोड़ती है।",
+        exam: "विश्व की सबसे लंबी एवं व्यापारिक दृष्टि से सबसे व्यस्त जलसंधियों में एक।" },
+      { id: "st_hormuz", scope: "world", icon: "🛢️", color: "#0284c7", title: "होर्मुज जलसंधि", sub: "जलसंधि • ईरान – ओमान/UAE", lat: 26.55, lon: 56.25, zoom: 2.45,
+        text: "फारस की खाड़ी को ओमान की खाड़ी से जोड़ने वाला प्रमुख तेल व्यापार मार्ग।",
+        exam: "विश्व के कच्चे तेल के समुद्री व्यापार का बड़ा हिस्सा यहीं से गुज़रता है।" },
+      { id: "st_bab", scope: "world", icon: "🌊", color: "#0284c7", title: "बाब-अल-मंदेब जलसंधि", sub: "जलसंधि • यमन – जिबूती", lat: 12.6, lon: 43.3, zoom: 2.45,
+        text: "लाल सागर को अदन की खाड़ी (हिंद महासागर) से जोड़ती है।",
+        exam: "उपनाम: 'आँसुओं का द्वार' (Gate of Tears)।" },
+      { id: "st_palk", scope: "world", icon: "🌊", color: "#0284c7", title: "पाक जलसंधि", sub: "जलसंधि • भारत – श्रीलंका", lat: 9.2, lon: 79.4, zoom: 2.35,
+        text: "मन्नार की खाड़ी व बंगाल की खाड़ी को जोड़ती है; भारत व श्रीलंका को अलग करती है।",
+        exam: "नामकरण मद्रास के पूर्व गवर्नर रॉबर्ट पाक के नाम पर किया गया।" },
+      { id: "st_dover", scope: "world", icon: "🌊", color: "#0284c7", title: "डोवर, डेविस, सुंडा व बास", sub: "प्रमुख विश्व जलसंधियाँ", lat: 51.0, lon: 1.4, zoom: 2.5,
+        text: "डोवर (UK–फ्रांस, इंग्लिश चैनल–उत्तरी सागर), डेविस (सबसे चौड़ी), सुंडा (जावा–सुमात्रा), बास (ऑस्ट्रेलिया–तस्मानिया)।",
+        exam: "डेविस जलसंधि ग्रीनलैंड को कनाडा से अलग करती है।" },
+
+      // Grasslands
+      { id: "gr_prairie", scope: "world", icon: "🌾", color: "#16a34a", title: "प्रेयरी (शीतोष्ण घास मैदान)", sub: "उत्तरी अमेरिका (USA / कनाडा)", lat: 44.5, lon: -99.5, zoom: 2.7,
+        text: "विश्व की 'रोटी की डलिया' कहे जाने वाले उपजाऊ शीतोष्ण घास के मैदान।",
+        exam: "गेहूँ की व्यापक खेती; शीतकाल में चिनूक गर्म हवा बर्फ पिघलाती है।" },
+      { id: "gr_pampas", scope: "world", icon: "🌾", color: "#16a34a", title: "पंपास (शीतोष्ण घास मैदान)", sub: "अर्जेंटीना • दक्षिण अमेरिका", lat: -34.5, lon: -61.0, zoom: 2.7,
+        text: "दक्षिण अमेरिका का प्रमुख उपजाऊ घास मैदान, जो गेहूँ व पशुपालन हेतु प्रसिद्ध है।",
+        exam: "यहाँ पौष्टिक 'अल्फा-अल्फा' घास उगती है।" },
+      { id: "gr_veld", scope: "world", icon: "🌾", color: "#16a34a", title: "वेल्ड (शीतोष्ण घास मैदान)", sub: "दक्षिण अफ्रीका", lat: -28.5, lon: 25.0, zoom: 2.65,
+        text: "दक्षिण अफ्रीका के पठारी भाग में स्थित शीतोष्ण घास के मैदान।",
+        exam: "मेरिनो भेड़ पालन और सोना–हीरा खनन (किंबरले/जोहान्सबर्ग) के लिए प्रसिद्ध।" },
+      { id: "gr_downs", scope: "world", icon: "🌾", color: "#16a34a", title: "डाउंस (शीतोष्ण घास मैदान)", sub: "ऑस्ट्रेलिया (मरे-डार्लिंग बेसिन)", lat: -33.5, lon: 147.0, zoom: 2.75,
+        text: "ऑस्ट्रेलिया के दक्षिण-पूर्वी भाग में स्थित शीतोष्ण घास के मैदान।",
+        exam: "यहाँ भी मेरिनो भेड़ पालन प्रसिद्ध है; कैंटरबरी (न्यूज़ीलैंड) व पुस्ताज (हंगरी) भी शीतोष्ण मैदान हैं।" },
+      { id: "gr_steppe", scope: "world", icon: "🌾", color: "#16a34a", title: "स्टेपी (शीतोष्ण घास मैदान)", sub: "यूरेशिया (रूस – यूक्रेन)", lat: 49.0, lon: 42.0, zoom: 2.65,
+        text: "यूरेशिया में फैला वृक्षविहीन विशाल शीतोष्ण घास मैदान।",
+        exam: "यूक्रेन के स्टेपी क्षेत्र की काली चर्नोज़म मिट्टी 'विश्व का अन्न भंडार' कहलाती है।" },
+      { id: "gr_savanna", scope: "world", icon: "🦁", color: "#ca8a04", title: "सवाना, कंपोज़ व लानोज़", sub: "उष्णकटिबंधीय घास के मैदान", lat: 5.5, lon: 21.0, zoom: 2.7,
+        text: "सवाना (अफ्रीका — 'पार्क लैंड' व बड़े शिकार की भूमि), कंपोज़ (ब्राज़ील), लानोज़ (वेनेजुएला)।",
+        exam: "तीनों उष्णकटिबंधीय घास के मैदान विषुवत रेखा व कर्क/मकर रेखा के बीच मिलते हैं।" },
+
+      // Ocean Currents, Deserts & El Nino
+      { id: "cur_el_nino", scope: "world", icon: "🌡️", color: "#ef4444", title: "एल-नीनो व ला-नीना", sub: "प्रशांत महासागर (पेरू तट)", lat: -8.0, lon: -95.0, zoom: 2.85,
+        text: "एल-नीनो (गर्म जलधारा) पूर्वी प्रशांत में तापमान बढ़ाती है, जिससे भारत में मानसून कमजोर पड़ता है। ला-नीना (ठंडी अवस्था) अच्छे मानसून में सहायक है।",
+        exam: "हंबोल्ट/पेरू की ठंडी जलधारा के कारण अटाकामा मरुस्थल विश्व का सबसे शुष्क मरुस्थल है।" },
+      { id: "des_sahara", scope: "world", icon: "🏜️", color: "#d97706", title: "प्रमुख विश्व मरुस्थल (सहारा, गोबी, कालाहारी)", sub: "30° अक्षांश के पश्चिमी तट", lat: 23.4, lon: 11.5, zoom: 2.7,
+        text: "सहारा (अफ्रीका, सबसे बड़ा गर्म), गोबी (मंगोलिया–चीन, ठंडा), अटाकामा (चिली, सबसे शुष्क), कालाहारी (बोत्सवाना), ग्रेट विक्टोरिया (ऑस्ट्रेलिया)।",
+        exam: "अधिकांश गर्म मरुस्थल 15°–30° अक्षांश के मध्य महाद्वीपों के पश्चिमी भाग में ठंडी जलधाराओं व उपोष्ण उच्च दाब के कारण बनते हैं।" },
+      { id: "cur_gulf", scope: "world", icon: "🌊", color: "#f97316", title: "प्रमुख महासागरीय जलधाराएँ", sub: "गर्म बनाम ठंडी जलधाराएँ", lat: 36.0, lon: -60.0, zoom: 2.8,
+        text: "गर्म: गल्फ स्ट्रीम (यूरोप का कंबल), क्यूरोशियो, ब्राज़ील, अगुलहास। ठंडी: लैब्राडोर, कनारी, बेंगुएला, पेरू (हंबोल्ट), ओयाशियो।",
+        exam: "गर्म गल्फ स्ट्रीम व ठंडी लैब्राडोर के मिलने से न्यूफाउंडलैंड (ग्रांड बैंक) में विश्व प्रसिद्ध मत्स्य क्षेत्र बनता है।" },
+
+      // Pressure Belts & Wind Laws
+      { id: "pb_equator", scope: "world", icon: "🌀", color: "#06b6d4", title: "विषुवतरेखीय निम्न दाब व डोलड्रम", sub: "0° से 5° N–S (तापीय पेटी)", lat: 0.0, lon: 15.0, zoom: 2.85,
+        text: "वर्ष भर सीधी सूर्य किरणों के कारण अत्यधिक ताप से हवा ऊपर उठती है; इसे शांत पेटी (डोलड्रम) कहते हैं।",
+        exam: "कोरिऑलिस बल 0° पर शून्य होता है, इसलिए विषुवत रेखा पर उष्णकटिबंधीय चक्रवात नहीं बनते।" },
+      { id: "pb_subtrop", scope: "world", icon: "🌬️", color: "#fbbf24", title: "उपोष्ण उच्च दाब व अश्व अक्षांश", sub: "30°–35° N व S (गतिक पेटी)", lat: 32.0, lon: -32.0, zoom: 2.85,
+        text: "हवा के नीचे उतरने से बना उच्च वायुदाब क्षेत्र, जिसे अश्व अक्षांश (Horse Latitude) कहते हैं।",
+        exam: "फेरल का नियम: उत्तरी गोलार्द्ध में पवनें दाईं ओर व दक्षिणी गोलार्द्ध में बाईं ओर मुड़ती हैं। बायस बैलेट नियम: पीठ हवा की ओर होने पर निम्न दाब बाईं ओर।" },
+      { id: "pb_subpolar", scope: "world", icon: "🌪️", color: "#38bdf8", title: "उपध्रुवीय निम्न दाब व पछुआ पवनें", sub: "60°–65° N व S (गतिक पेटी)", lat: -55.0, lon: 0.0, zoom: 2.85,
+        text: "दक्षिणी गोलार्द्ध में स्थल अवरोध न होने से पछुआ पवनें 'गरजता चालीसा', 'प्रचंड पचासा' व 'चीखता साठा' कहलाती हैं।",
+        exam: "ध्रुवीय उच्च दाब पेटी (80°–90°) तापीय कारणों से बनती है।" },
+
+      // World Major Mountains & Lakes
+      { id: "wm_andes", scope: "world", icon: "⛰️", color: "#64748b", title: "एंडीज़ पर्वतमाला (एकांकागुआ)", sub: "दक्षिण अमेरिका • सबसे लंबी", lat: -22.5, lon: -68.5, zoom: 2.75,
+        text: "विश्व की सबसे लंबी पर्वतमाला (~7,000 किमी); सर्वोच्च चोटी एकांकागुआ (6,961 मी.)।",
+        exam: "विश्व की सबसे ऊँची नौगम्य झील 'टिटिकाका' इसी पर स्थित है।" },
+      { id: "wm_rockies", scope: "world", icon: "⛰️", color: "#64748b", title: "रॉकी पर्वतमाला व माउंट डेनाली", sub: "उत्तरी अमेरिका", lat: 43.0, lon: -109.5, zoom: 2.75,
+        text: "उत्तरी अमेरिका की प्रमुख वलित पर्वत श्रेणी; डेनाली (6,190 मी.) महाद्वीप की सर्वोच्च चोटी।",
+        exam: "सुपीरियर झील विश्व की सबसे बड़ी मीठे पानी की झील है।" },
+      { id: "wm_alps", scope: "world", icon: "🏔️", color: "#64748b", title: "आल्प्स पर्वत (माउंट ब्लैंक)", sub: "मध्य यूरोप", lat: 46.5, lon: 8.5, zoom: 2.5,
+        text: "यूरोप की नवीन वलित पर्वत श्रेणी; सर्वोच्च चोटी माउंट ब्लैंक (4,807 मी.)।",
+        exam: "स्थानीय गर्म हवा 'फॉहन' अंगूर की खेती में लाभकारी है।" },
+      { id: "wm_baikal", scope: "world", icon: "💧", color: "#0ea5e9", title: "बैकाल झील व कैस्पियन सागर", sub: "रूस / मध्य एशिया", lat: 53.5, lon: 108.1, zoom: 2.6,
+        text: "बैकाल विश्व की सबसे गहरी झील (1,642 मी.); कैस्पियन सागर विश्व की सबसे बड़ी खारे पानी की झील।",
+        exam: "मृत सागर विश्व की सर्वाधिक लवणता वाली प्रमुख झीलों में शामिल है।" },
+
+      // -------------------- WORLD COUNTRIES (40 Major Countries across all continents) --------------------
+      { id: "c_in", scope: "country", icon: "🇮🇳", color: "#f97316", title: "भारत", sub: "राजधानी: नई दिल्ली • एशिया", lat: 20.6, lon: 78.9, zoom: 2.35, text: "विश्व का सर्वाधिक जनसंख्या वाला एवं 7वाँ सबसे बड़ा देश।", exam: "कर्क रेखा व 82½° E मानक समय रेखा यहाँ से गुज़रती है।" },
+      { id: "c_cn", scope: "country", icon: "🇨🇳", color: "#a855f7", title: "चीन", sub: "राजधानी: बीजिंग • एशिया", lat: 35.8, lon: 104.2, zoom: 2.5, text: "पूर्वी एशिया का सबसे बड़ा देश; यांग्त्ज़ी एशिया की सबसे लंबी नदी।", exam: "तिब्बत का पठार ('विश्व की छत') यहीं स्थित है।" },
+      { id: "c_ru", scope: "country", icon: "🇷🇺", color: "#a855f7", title: "रूस", sub: "राजधानी: मास्को • यूरोप–एशिया", lat: 61.5, lon: 95.0, zoom: 2.8, text: "क्षेत्रफल की दृष्टि से विश्व का सबसे बड़ा देश।", exam: "ट्रांस-साइबेरियन रेलमार्ग विश्व का सबसे लंबा रेलमार्ग है।" },
+      { id: "c_jp", scope: "country", icon: "🇯🇵", color: "#a855f7", title: "जापान", sub: "राजधानी: टोक्यो • एशिया", lat: 36.2, lon: 138.2, zoom: 2.45, text: "प्रशांत महासागर के रिंग ऑफ फायर में स्थित द्वीपीय देश ('उगते सूरज का देश')।", exam: "माउंट फ़्यूजी यहाँ का प्रमुख ज्वालामुखी पर्वत है।" },
+      { id: "c_pk", scope: "country", icon: "🇵🇰", color: "#a855f7", title: "पाकिस्तान", sub: "राजधानी: इस्लामाबाद • एशिया", lat: 30.4, lon: 69.3, zoom: 2.4, text: "भारत का पश्चिमी पड़ोसी; सिंधु नदी मुख्य जीवनरेखा ('नहरों का देश')।", exam: "रेडक्लिफ रेखा भारत–पाकिस्तान सीमा बनाती है।" },
+      { id: "c_np", scope: "country", icon: "🇳🇵", color: "#a855f7", title: "नेपाल", sub: "राजधानी: काठमांडू • एशिया", lat: 28.4, lon: 84.1, zoom: 2.35, text: "हिमालय की गोद में बसा स्थलरुद्ध देश।", exam: "विश्व की सर्वोच्च चोटी माउंट एवरेस्ट (सागरमाथा, 8,848.86 मी.) यहीं है।" },
+      { id: "c_bt", scope: "country", icon: "🇧🇹", color: "#a855f7", title: "भूटान", sub: "राजधानी: थिम्पू • एशिया", lat: 27.5, lon: 90.4, zoom: 2.35, text: "इसे 'लैंड ऑफ थंडर ड्रैगन' कहा जाता है।", exam: "भारत व चीन के मध्य स्थित हिमालयी राष्ट्र।" },
+      { id: "c_bd", scope: "country", icon: "🇧🇩", color: "#a855f7", title: "बांग्लादेश", sub: "राजधानी: ढाका • एशिया", lat: 23.7, lon: 90.4, zoom: 2.35, text: "गंगा–ब्रह्मपुत्र डेल्टा क्षेत्र ('नदियों का देश')।", exam: "भारत की सबसे लंबी अंतर्राष्ट्रीय स्थलीय सीमा (4,096 किमी) बांग्लादेश से है।" },
+      { id: "c_lk", scope: "country", icon: "🇱🇰", color: "#a855f7", title: "श्रीलंका", sub: "राजधानी: श्री जयवर्धनेपुरा कोट्टे • एशिया", lat: 7.9, lon: 80.7, zoom: 2.35, text: "हिंद महासागर का मोती; पाक जलसंधि इसे भारत से अलग करती है।", exam: "प्रमुख बंदरगाह: कोलंबो व हंबनटोटा।" },
+      { id: "c_af", scope: "country", icon: "🇦🇫", color: "#a855f7", title: "अफगानिस्तान", sub: "राजधानी: काबुल • एशिया", lat: 33.9, lon: 67.7, zoom: 2.45, text: "हिंदूकुश पर्वत क्षेत्र; डूरंड रेखा इसकी प्रमुख ऐतिहासिक सीमा।", exam: "भारत की सबसे छोटी स्थलीय सीमा (106 किमी) लद्दाख से।" },
+      { id: "c_ir", scope: "country", icon: "🇮🇷", color: "#a855f7", title: "ईरान", sub: "राजधानी: तेहरान • एशिया", lat: 32.4, lon: 53.7, zoom: 2.5, text: "चाबहार बंदरगाह एवं होर्मुज जलसंधि से जुड़ा देश।", exam: "प्रमुख मरुस्थल: दश्त-ए-कवीर व दश्त-ए-लुट।" },
+      { id: "c_sa", scope: "country", icon: "🇸🇦", color: "#a855f7", title: "सऊदी अरब", sub: "राजधानी: रियाद • एशिया", lat: 23.9, lon: 45.1, zoom: 2.55, text: "अरब प्रायद्वीप का सबसे बड़ा देश; प्रमुख पेट्रोलियम उत्पादक।", exam: "रब-अल-ख़ाली यहाँ का विशाल रेतीला मरुस्थल है।" },
+      { id: "c_id", scope: "country", icon: "🇮🇩", color: "#a855f7", title: "इंडोनेशिया", sub: "राजधानी: जकार्ता • एशिया", lat: -2.5, lon: 118.0, zoom: 2.65, text: "विश्व का सबसे बड़ा द्वीपसमूह देश (17,000+ द्वीप)।", exam: "जावा, सुमात्रा व बोर्नियो प्रमुख द्वीप हैं।" },
+      { id: "c_th", scope: "country", icon: "🇹🇭", color: "#a855f7", title: "थाईलैंड", sub: "राजधानी: बैंकॉक • एशिया", lat: 15.8, lon: 100.9, zoom: 2.5, text: "इसे 'सफ़ेद हाथियों का देश' कहा जाता है।", exam: "चाओ फ्राया नदी इसकी प्रमुख नदी है।" },
+      { id: "c_kr", scope: "country", icon: "🇰🇷", color: "#a855f7", title: "दक्षिण कोरिया", sub: "राजधानी: सियोल • एशिया", lat: 35.9, lon: 127.8, zoom: 2.45, text: "कोरियाई प्रायद्वीप का तकनीकी रूप से विकसित देश।", exam: "38वीं समानांतर रेखा उत्तर व दक्षिण कोरिया को अलग करती है।" },
+      { id: "c_tr", scope: "country", icon: "🇹🇷", color: "#a855f7", title: "तुर्किए", sub: "राजधानी: अंकारा • यूरेशिया", lat: 38.9, lon: 35.2, zoom: 2.5, text: "एशिया व यूरोप के संगम पर स्थित (एनाटोलिया पठार)।", exam: "वान झील उच्च लवणता के लिए प्रसिद्ध है।" },
+      { id: "c_uk", scope: "country", icon: "🇬🇧", color: "#a855f7", title: "यूनाइटेड किंगडम (UK)", sub: "राजधानी: लंदन • यूरोप", lat: 55.4, lon: -3.4, zoom: 2.45, text: "प्रमुख मध्याह्न रेखा (0° GMT) लंदन के ग्रीनविच से गुज़रती है।", exam: "डोवर जलसंधि इसे फ्रांस से अलग करती है।" },
+      { id: "c_fr", scope: "country", icon: "🇫🇷", color: "#a855f7", title: "फ्रांस", sub: "राजधानी: पेरिस • यूरोप", lat: 46.2, lon: 2.2, zoom: 2.45, text: "पश्चिमी यूरोप का प्रमुख कृषि व औद्योगिक देश ('सुरा व सुंदरियों का देश')।", exam: "सीन नदी के तट पर पेरिस बसा है।" },
+      { id: "c_de", scope: "country", icon: "🇩🇪", color: "#a855f7", title: "जर्मनी", sub: "राजधानी: बर्लिन • यूरोप", lat: 51.2, lon: 10.4, zoom: 2.45, text: "यूरोप की सबसे बड़ी अर्थव्यवस्था; रूर कोयला औद्योगिक क्षेत्र।", exam: "ब्लैक फॉरेस्ट पर्वत ब्लॉक पर्वत का उदाहरण है।" },
+      { id: "c_it", scope: "country", icon: "🇮🇹", color: "#a855f7", title: "इटली", sub: "राजधानी: रोम • यूरोप", lat: 41.9, lon: 12.6, zoom: 2.45, text: "भूमध्य सागर में जूते के आकार का प्रायद्वीप।", exam: "पो नदी को 'इटली की गंगा' तथा माउंट एटना व विसुवियस ज्वालामुखी यहीं हैं।" },
+      { id: "c_es", scope: "country", icon: "🇪🇸", color: "#a855f7", title: "स्पेन", sub: "राजधानी: मैड्रिड • यूरोप", lat: 40.5, lon: -3.7, zoom: 2.45, text: "इबेरियन प्रायद्वीप का प्रमुख देश; जिब्राल्टर जलसंधि पर स्थित।", exam: "पिरिनीज़ पर्वत स्पेन व फ्रांस की सीमा बनाते हैं।" },
+      { id: "c_ua", scope: "country", icon: "🇺🇦", color: "#a855f7", title: "यूक्रेन", sub: "राजधानी: कीव • यूरोप", lat: 48.4, lon: 31.2, zoom: 2.5, text: "यूरोप का 'रोटी की डलिया'; स्टेपी क्षेत्र में चर्नोज़म मिट्टी।", exam: "नीपर नदी इसके मध्य से बहती है।" },
+      { id: "c_eg", scope: "country", icon: "🇪🇬", color: "#a855f7", title: "मिस्र (Egypt)", sub: "राजधानी: काहिरा • अफ्रीका", lat: 26.8, lon: 30.8, zoom: 2.55, text: "नील नदी का वरदान; स्वेज नहर (1869) लाल सागर व भूमध्य सागर को जोड़ती है।", exam: "एशिया व अफ्रीका को जोड़ने वाला सिनाई प्रायद्वीप यहीं है।" },
+      { id: "c_za", scope: "country", icon: "🇿🇦", color: "#a855f7", title: "दक्षिण अफ्रीका", sub: "राजधानी: प्रिटोरिया/केपटाउन • अफ्रीका", lat: -30.5, lon: 22.9, zoom: 2.6, text: "अफ्रीका का दक्षिणतम देश; सोना (विटवाटर्सरैंड) व हीरा (किंबरले)।", exam: "यहाँ के शीतोष्ण घास मैदान 'वेल्ड' कहलाते हैं।" },
+      { id: "c_ke", scope: "country", icon: "🇰🇪", color: "#a855f7", title: "केन्या", sub: "राजधानी: नैरोबी • अफ्रीका", lat: 0.0, lon: 37.9, zoom: 2.5, text: "विषुवत रेखा यहाँ से गुज़रती है; संयुक्त राष्ट्र पर्यावरण कार्यक्रम (UNEP) मुख्यालय।", exam: "मसाई जनजाति व पूर्वी अफ्रीकी भ्रंश घाटी।" },
+      { id: "c_ng", scope: "country", icon: "🇳🇬", color: "#a855f7", title: "नाइजीरिया", sub: "राजधानी: अबुजा • अफ्रीका", lat: 9.1, lon: 8.7, zoom: 2.55, text: "अफ्रीका महाद्वीप का सर्वाधिक जनसंख्या वाला देश।", exam: "नाइजर नदी को 'तेल नदी' भी कहा जाता है।" },
+      { id: "c_dz", scope: "country", icon: "🇩🇿", color: "#a855f7", title: "अल्जीरिया", sub: "राजधानी: अल्जीयर्स • अफ्रीका", lat: 28.0, lon: 1.7, zoom: 2.6, text: "क्षेत्रफल की दृष्टि से अफ्रीका का सबसे बड़ा देश।", exam: "इसका अधिकांश भाग सहारा मरुस्थल में स्थित है।" },
+      { id: "c_us", scope: "country", icon: "🇺🇸", color: "#a855f7", title: "संयुक्त राज्य अमेरिका (USA)", sub: "राजधानी: वाशिंगटन डी.सी. • उ. अमेरिका", lat: 37.1, lon: -95.7, zoom: 2.8, text: "49वीं समानांतर रेखा कनाडा व USA की सबसे लंबी शांत सीमा।", exam: "मिसिसिपी–मिसौरी नदी व ग्रेट लेक्स (5 विशाल झीलें) प्रमुख।" },
+      { id: "c_ca", scope: "country", icon: "🇨🇦", color: "#a855f7", title: "कनाडा", sub: "राजधानी: ओटावा • उ. अमेरिका", lat: 56.1, lon: -106.3, zoom: 2.85, text: "क्षेत्रफल में विश्व का दूसरा सबसे बड़ा व सर्वाधिक लंबी तटरेखा वाला देश।", exam: "मॉन्ट्रियल प्रोटोकॉल (1987, ओज़ोन संरक्षण) यहीं हुआ।" },
+      { id: "c_mx", scope: "country", icon: "🇲🇽", color: "#a855f7", title: "मेक्सिको", sub: "राजधानी: मेक्सिको सिटी • उ. अमेरिका", lat: 23.6, lon: -102.5, zoom: 2.65, text: "विश्व में चाँदी के प्रमुख उत्पादकों में शीर्ष।", exam: "रियो ग्रांडे नदी USA व मेक्सिको की सीमा बनाती है।" },
+      { id: "c_br", scope: "country", icon: "🇧🇷", color: "#a855f7", title: "ब्राज़ील", sub: "राजधानी: ब्रासीलिया • द. अमेरिका", lat: -14.2, lon: -51.9, zoom: 2.75, text: "दक्षिण अमेरिका का सबसे बड़ा देश; विश्व का सबसे बड़ा कॉफ़ी उत्पादक।", exam: "अमेज़न वर्षावन व कंपोज़ घास के मैदान यहीं हैं।" },
+      { id: "c_ar", scope: "country", icon: "🇦🇷", color: "#a855f7", title: "अर्जेंटीना", sub: "राजधानी: ब्यूनस आयर्स • द. अमेरिका", lat: -38.4, lon: -63.6, zoom: 2.75, text: "पंपास घास मैदान एवं पेटागोनिया का ठंडा मरुस्थल।", exam: "एकांकागुआ चोटी इसी देश में स्थित है।" },
+      { id: "c_cl", scope: "country", icon: "🇨🇱", color: "#a855f7", title: "चिली", sub: "राजधानी: सैंटियागो • द. अमेरिका", lat: -35.7, lon: -71.5, zoom: 2.75, text: "विश्व का प्रमुख ताँबा उत्पादक (चुकिकमाता खान) व अटाकामा मरुस्थल।", exam: "एंडीज़ के पश्चिम में लंबा व संकरा देश।" },
+      { id: "c_pe", scope: "country", icon: "🇵🇪", color: "#a855f7", title: "पेरू", sub: "राजधानी: लीमा • द. अमेरिका", lat: -9.2, lon: -75.0, zoom: 2.7, text: "हंबोल्ट (पेरू) जलधारा व एल-नीनो परिघटना से सीधे जुड़ा तट।", exam: "टिटिकाका झील पेरू–बोलीविया सीमा पर है।" },
+      { id: "c_au", scope: "country", icon: "🇦🇺", color: "#a855f7", title: "ऑस्ट्रेलिया", sub: "राजधानी: कैनबरा • ओशिनिया", lat: -25.3, lon: 133.8, zoom: 2.75, text: "सबसे छोटा महाद्वीप एवं 'प्यासी भूमि का देश'।", exam: "ग्रेट बैरियर रीफ, डाउंस घास मैदान व ग्रेट विक्टोरिया मरुस्थल।" },
+      { id: "c_nz", scope: "country", icon: "🇳🇿", color: "#a855f7", title: "न्यूज़ीलैंड", sub: "राजधानी: वेलिंगटन • ओशिनिया", lat: -40.9, lon: 174.9, zoom: 2.65, text: "इसे 'दक्षिण का ब्रिटेन' कहा जाता है; कुक जलसंधि उत्तरी–दक्षिणी द्वीप अलग करती है।", exam: "कैंटरबरी शीतोष्ण घास मैदान यहीं हैं।" },
+
+      // -------------------- INDIA: GEOGRAPHIC REGIONS, MOUNTAINS & PEAKS --------------------
+      { id: "in_k2", scope: "india", icon: "🏔️", color: "#ea580c", title: "K2 (गॉडविन ऑस्टिन) — 8,611 मी.", sub: "काराकोरम श्रेणी • लद्दाख", lat: 35.88, lon: 76.51, zoom: 2.25,
+        text: "ट्रांस हिमालय की काराकोरम श्रेणी में स्थित भारत की सर्वोच्च व विश्व की दूसरी सबसे ऊँची चोटी।",
+        exam: "सियाचिन ग्लेशियर, काराकोरम दर्रा व ज़ोजिला दर्रा इसी उत्तरी पर्वतीय क्षेत्र में हैं।" },
+      { id: "in_kanchen", scope: "india", icon: "🏔️", color: "#ea580c", title: "कंचनजंगा — 8,586 मी.", sub: "वृहद हिमालय • सिक्किम–नेपाल", lat: 27.70, lon: 88.15, zoom: 2.25,
+        text: "भारत में स्थित (हिमालय की) सर्वोच्च चोटी; विश्व की तीसरी सबसे ऊँची चोटी।",
+        exam: "नाथूला व जेलेपला दर्रे सिक्किम में चीन सीमा पर स्थित हैं।" },
+      { id: "in_nanga", scope: "india", icon: "🏔️", color: "#ea580c", title: "नंगा पर्वत (8,126 मी.) व नंदा देवी (7,816 मी.)", sub: "पश्चिमी हिमालय • जम्मू/उत्तराखंड", lat: 30.38, lon: 79.97, zoom: 2.25,
+        text: "नंदा देवी उत्तराखंड की सर्वोच्च चोटी तथा पूर्णतः भारत में स्थित दूसरी सर्वोच्च चोटी है।",
+        exam: "शिपकीला दर्रा (हिमाचल), माना–नीति–लिपुलेख दर्रे (उत्तराखंड) प्रमुख हैं।" },
+      { id: "in_aravalli", scope: "india", icon: "⛰️", color: "#d97706", title: "अरावली पर्वतमाला", sub: "गुजरात → राजस्थान → हरियाणा → दिल्ली", lat: 25.0, lon: 73.5, zoom: 2.2,
+        text: "विश्व की प्राचीनतम अवशिष्ट वलित पर्वतमाला (प्री-कैंब्रियन युग)।",
+        exam: "दिल्ली के रायसीना हिल (राष्ट्रपति भवन) तक विस्तार; सर्वोच्च चोटी गुरु शिखर (1,722 मी.)।" },
+      { id: "in_vindhya", scope: "india", icon: "⛰️", color: "#c2410c", title: "विंध्याचल व सतपुड़ा श्रेणी (धूपगढ़ 1,350 मी.)", sub: "मध्य प्रदेश • भ्रंश क्षेत्र", lat: 22.45, lon: 78.37, zoom: 2.3,
+        text: "विंध्याचल उत्तर व दक्षिण भारत को विभाजित करती है। सतपुड़ा की सर्वोच्च चोटी धूपगढ़ (पचमढ़ी, 1,350 मी.) है।",
+        exam: "नर्मदा नदी विंध्याचल–सतपुड़ा के बीच भ्रंश घाटी में पश्चिम की ओर बहती है।" },
+      { id: "in_anaimudi", scope: "india", icon: "⛰️", color: "#16a34a", title: "अनाइमुडी (2,695 मी.) व पश्चिमी घाट", sub: "अन्नामलाई • केरल (सह्याद्रि)", lat: 10.17, lon: 77.06, zoom: 2.3,
+        text: "दक्षिण भारत व प्रायद्वीपीय पठार की सर्वोच्च चोटी। पश्चिमी घाट प्रमुख जैव विविधता हॉटस्पॉट है।",
+        exam: "प्रमुख दर्रे: थालघाट, भोरघाट, पालघाट (नीलगिरि व अन्नामलाई के बीच)।" },
+      { id: "in_doda", scope: "india", icon: "⛰️", color: "#16a34a", title: "नीलगिरि पर्वत व डोडाबेटा (2,637 मी.)", sub: "तमिलनाडु • पूर्वी–पश्चिमी घाट मिलन", lat: 11.40, lon: 76.73, zoom: 2.3,
+        text: "जहाँ पश्चिमी घाट व पूर्वी घाट मिलते हैं। दक्षिण भारत की दूसरी सबसे ऊँची चोटी डोडाबेटा है।",
+        exam: "प्रसिद्ध पर्वतीय पर्यटन स्थल ऊटी (उटकमंड) व टोडा जनजाति यहाँ निवास करती है।" },
+      { id: "in_mahendra", scope: "india", icon: "⛰️", color: "#0284c7", title: "पूर्वी घाट व महेंद्रगिरि (1,501 मी.)", sub: "ओडिशा – आंध्र प्रदेश तट", lat: 18.9, lon: 84.3, zoom: 2.35,
+        text: "महानदी, गोदावरी, कृष्णा व कावेरी नदियों द्वारा काटा गया असतत पर्वतीय भाग।",
+        exam: "पूर्वी घाट की अन्य ऊँची चोटी: जिंदागढ़ा (आंध्र प्रदेश, 1,690 मी.)।" },
+      { id: "in_garo", scope: "india", icon: "🌧️", color: "#0d9488", title: "गारो, खासी व जयंतिया पहाड़ियाँ", sub: "मेघालय पठार • पूर्वोत्तर भारत", lat: 25.4, lon: 91.5, zoom: 2.35,
+        text: "प्रायद्वीपीय पठार का ही पूर्वी विस्तार। खासी पहाड़ियों में मौसिनराम व चेरापूँजी स्थित हैं।",
+        exam: "मौसिनराम विश्व का सर्वाधिक वर्षा वाला स्थान है।" },
+      { id: "in_plains", scope: "india", icon: "🌾", color: "#059669", title: "उत्तर का विशाल मैदान (सिंधु–गंगा–ब्रह्मपुत्र)", sub: "जलोढ़ मिट्टी क्षेत्र • पंजाब → असम", lat: 26.5, lon: 81.0, zoom: 2.3,
+        text: "विश्व के सबसे उपजाऊ व सघन जनसंख्या वाले मैदानों में एक। भाबर, तराई, बांगर व खादर भाग।",
+        exam: "सुंदरवन डेल्टा विश्व का सबसे बड़ा डेल्टा है।" },
+      { id: "in_islands", scope: "india", icon: "🏝️", color: "#0ea5e9", title: "अंडमान–निकोबार एवं लक्षद्वीप", sub: "भारत के द्वीपसमूह", lat: 11.6, lon: 92.7, zoom: 2.4,
+        text: "अंडमान–निकोबार (बंगाल की खाड़ी; सर्वोच्च चोटी सैडल पीक, बैरन द्वीप सक्रिय ज्वालामुखी)। लक्षद्वीप (अरब सागर; प्रवाल द्वीप)।",
+        exam: "10° चैनल अंडमान–निकोबार को तथा इंदिरा पॉइंट दक्षिणतम बिंदु है।" },
+
+      // -------------------- RAJASTHAN: GEOGRAPHIC REGIONS, MOUNTAINS, PEAKS & HILLS --------------------
+      { id: "rj_guru", scope: "raj", icon: "🏔️", color: "#eab308", title: "गुरु शिखर — 1,722 मी.", sub: "सिरोही (माउंट आबू) • सर्वोच्च चोटी", lat: 24.65, lon: 72.78, zoom: 2.15,
+        text: "राजस्थान व अरावली की सबसे ऊँची चोटी; दत्तात्रेय ऋषि का मंदिर यहाँ स्थित है।",
+        exam: "कर्नल जेम्स टॉड ने 'संतों का शिखर' कहा। ऊँचाई क्रम: गुरु शिखर > सेर > देलवाड़ा > जरगा।" },
+      { id: "rj_ser", scope: "raj", icon: "⛰️", color: "#eab308", title: "सेर (1,597 मी.) व देलवाड़ा (1,442 मी.)", sub: "सिरोही • दक्षिणी अरावली", lat: 24.61, lon: 72.75, zoom: 2.15,
+        text: "सेर राजस्थान की दूसरी तथा देलवाड़ा तीसरी सर्वोच्च पर्वत चोटी है।",
+        exam: "माउंट आबू में प्रसिद्ध जैन मंदिर (देलवाड़ा) व नक्की झील स्थित हैं।" },
+      { id: "rj_jarga", scope: "raj", icon: "⛰️", color: "#eab308", title: "जरगा (1,431 मी.) व रागा पहाड़ी", sub: "उदयपुर • दक्षिणी अरावली", lat: 24.98, lon: 73.54, zoom: 2.15,
+        text: "जरगा उदयपुर की सबसे ऊँची चोटी है। जरगा व रागा पहाड़ियों के बीच सदा हरा क्षेत्र 'देशहरो' कहलाता है।",
+        exam: "कुंभलगढ़ से गोगुंदा के बीच का पठार: 'भोराट का पठार'।" },
+      { id: "rj_achal", scope: "raj", icon: "⛰️", color: "#eab308", title: "अचलगढ़ (1,380 मी.) व कुंभलगढ़ (1,224 मी.)", sub: "सिरोही व राजसमंद", lat: 25.15, lon: 73.59, zoom: 2.15,
+        text: "अचलगढ़ सिरोही की चौथी बड़ी चोटी (पाँचवीं कुल) और कुंभलगढ़ राजसमंद की प्रमुख दुर्ग-चोटी है।",
+        exam: "कुंभलगढ़ दुर्ग की 36 किमी दीवार व हल्दीघाटी दर्रा यहीं पास हैं।" },
+      { id: "rj_raghu", scope: "raj", icon: "⛰️", color: "#eab308", title: "रघुनाथगढ़ (1,055 मी.) व हर्षनाथ पहाड़ी", sub: "सीकर • उत्तरी अरावली", lat: 27.67, lon: 75.34, zoom: 2.15,
+        text: "रघुनाथगढ़ उत्तरी अरावली की सबसे ऊँची चोटी है। हर्षनाथ पहाड़ी (सीकर) पवन ऊर्जा हेतु प्रसिद्ध।",
+        exam: "तोरावाटी पहाड़ियाँ (कांतली नदी प्रवाह क्षेत्र) इसी भाग में हैं।" },
+      { id: "rj_kho", scope: "raj", icon: "⛰️", color: "#eab308", title: "खो (920 मी.) व जयगढ़ पहाड़ी", sub: "जयपुर • उत्तरी अरावली", lat: 26.92, lon: 75.88, zoom: 2.15,
+        text: "खो जयपुर की प्रसिद्ध चोटी है; आमेर, जयगढ़ व नाहरगढ़ अरावली की काली खोह पहाड़ियों पर बसे हैं।",
+        exam: "बरवाड़ा (786 मी.) व बबाई (780 मी.) उत्तरी अरावली की अन्य चोटियाँ।" },
+      { id: "rj_taragarh", scope: "raj", icon: "⛰️", color: "#eab308", title: "तारागढ़ (873 मी.) व नाग पहाड़", sub: "अजमेर • मध्य अरावली", lat: 26.45, lon: 74.63, zoom: 2.15,
+        text: "मध्य अरावली की प्रमुख चोटियाँ: मोरामजी (934 मी.), तारागढ़ (873 मी.) व नाग पहाड़ (795 मी., लूणी का उद्गम)।",
+        exam: "बर, शिवपुर घाट व सूरा घाट मध्य अरावली के प्रमुख दर्रे हैं।" },
+      { id: "rj_56", scope: "raj", icon: "🏜️", color: "#f59e0b", title: "छप्पन की पहाड़ियाँ एवं नाकोड़ा पर्वत", sub: "बालोतरा / बाड़मेर • पश्चिमी राजस्थान", lat: 25.78, lon: 72.18, zoom: 2.15,
+        text: "सिवाना (बालोतरा) में गोलाकार 56 पहाड़ियों का समूह; पीपलूद को 'मारवाड़ का लघु माउंट' कहते हैं।",
+        exam: "त्रिकूट पहाड़ी (जैसलमेर दुर्ग), चिड़ियाटूक पहाड़ी (मेहरानगढ़) व सुंधा पर्वत (जालौर, भालू अभयारण्य)।" },
+      { id: "rj_thar", scope: "raj", icon: "🐪", color: "#f59e0b", title: "थार मरुस्थल (पश्चिमी भौतिक विभाग)", sub: "61.11% क्षेत्रफल • 40% जनसंख्या", lat: 26.91, lon: 70.91, zoom: 2.15,
+        text: "अरावली के पश्चिम में फैला बालुका स्तूप युक्त (बरखान, अनुदैर्ध्य) व मुक्त प्रदेश; सूरतगढ़ (IGNP) ने इसे हरा-भरा किया।",
+        exam: "राजस्थान का पहला सुपर थर्मल पावर प्लांट सूरतगढ़ ('आधुनिक विकास तीर्थ') में स्थित है।" },
+      { id: "rj_hadoti", scope: "raj", icon: "🪨", color: "#0891b2", title: "हाड़ौती पठार व मुकंदरा हिल्स", sub: "कोटा • बूंदी • झालावाड़ • बारां", lat: 24.85, lon: 76.0, zoom: 2.15,
+        text: "ज्वालामुखी लावा से निर्मित काली मिट्टी का पठारी भाग (6.89% क्षेत्रफल)। चंबल इसकी मुख्य बारहमासी नदी।",
+        exam: "चंदबाड़ी (517 मी.) मुकंदरा हिल्स की प्रमुख चोटी तथा बूंदी की पहाड़ियों (आड़ावाला) का हिस्सा है।" },
+      { id: "rj_east", scope: "raj", icon: "🌾", color: "#22c55e", title: "पूर्वी मैदानी प्रदेश (चंबल–बनास–माही)", sub: "23% क्षेत्रफल • 39% जनसंख्या", lat: 25.8, lon: 76.2, zoom: 2.15,
+        text: "सर्वाधिक उपजाऊ जलोढ़ मैदान व उच्च जनसंख्या घनत्व। माही नदी कर्क रेखा को दो बार काटती है।",
+        exam: "त्रिवेणी संगम: बेणेश्वर (सोम–माही–जाखम) व बीगोद (बनास–बेड़च–मेनाल)।" },
+
+      // -------------------- SPACE & ISS --------------------
+      { id: "sp_iss", scope: "space", icon: "🚀", color: "#22c55e", title: "अंतर्राष्ट्रीय अंतरिक्ष स्टेशन (ISS)", sub: "निम्न भू-कक्षा (LEO) • लाइव परिक्रमा", lat: 0, lon: 0, isISS: true,
+        text: "पृथ्वी की सतह से लगभग 408 किमी की ऊँचाई पर घूमती विश्व की सबसे बड़ी मानव-निर्मित अंतरिक्ष प्रयोगशाला।",
+        exam: "गति ~27,600 किमी/घंटा; यह लगभग 90 मिनट में पृथ्वी का 1 पूरा चक्कर (दिन में ~16 बार) लगाता है।" },
+      { id: "sp_sun", scope: "space", icon: "☀️", color: "#fbbf24", title: "सूर्य (Solar Energy Core)", sub: "सौरमंडल का केंद्र • G-टाइप तारा", lat: 0, lon: 0, isSpace: true, camPos: [-10, 4.2, 6],
+        text: "पृथ्वी पर दिन-रात, ऋतु परिवर्तन, तापमान और वायुदाब पेटियों की उत्पत्ति का मूल ऊर्जा स्रोत।",
+        exam: "पृथ्वी से औसत दूरी ~14.96 करोड़ किमी (1 AU); प्रकाश पहुंचने में 8 मिनट 20 सेकंड लगते हैं।" },
+      { id: "sp_moon", scope: "space", icon: "🌙", color: "#cbd5e1", title: "चंद्रमा (पृथ्वी का प्राकृतिक उपग्रह)", sub: "दूरी: ~3,84,400 किमी", lat: 0, lon: 0, isMoon: true,
+        text: "पृथ्वी के चारों ओर परिक्रमा (~27.3 दिन) करते हुए समुद्र में ज्वार-भाटा (Tides) उत्पन्न करता है।",
+        exam: "भारत का चंद्रयान-3 (2023) चंद्रमा के दक्षिणी ध्रुव पर उतरने वाला पहला मिशन बना।" }
+    ];
+
+    // =========================================================================
+    // 2. HIGH-RES WORLD POLYGONS + PROCEDURAL REALISTIC TEXTURES
+    // =========================================================================
+    const continentPolys = [
+      { c: "#4f8f54", p: "#86efac", pts: [[-168,66],[-162,70],[-140,70],[-125,70],[-95,70],[-82,63],[-78,52],[-64,58],[-55,52],[-60,46],[-70,42],[-75,35],[-81,25],[-83,30],[-95,29],[-97,22],[-88,21],[-84,10],[-78,8],[-84,12],[-92,15],[-105,20],[-112,30],[-118,34],[-124,42],[-125,49],[-135,57],[-152,60],[-165,55]] },
+      { c: "#d9e8f5", p: "#e2e8f0", pts: [[-52,60],[-43,60],[-22,70],[-20,81],[-45,83],[-68,78],[-56,68]] },
+      { c: "#3f9142", p: "#fde047", pts: [[-78,9],[-70,12],[-60,8],[-50,1],[-35,-6],[-38,-14],[-42,-23],[-50,-28],[-55,-35],[-65,-42],[-68,-54],[-75,-50],[-72,-35],[-71,-18],[-81,-5]] },
+      { c: "#5a9950", p: "#c084fc", pts: [[-9,37],[-9,43],[-2,43],[-4,48],[2,51],[8,54],[10,59],[18,60],[28,70],[40,68],[58,68],[60,55],[46,48],[38,45],[28,41],[22,38],[16,40],[12,44],[4,43],[0,39],[-6,36]] },
+      { c: "#5c9e52", p: "#c084fc", pts: [[-6,50],[2,51],[0,56],[-5,58],[-6,54]] },
+      { c: "#c29b5b", p: "#fb923c", pts: [[-17,15],[-13,27],[-6,35],[10,37],[25,32],[33,31],[43,12],[51,12],[42,-1],[40,-15],[35,-24],[28,-33],[18,-34],[14,-22],[12,-6],[9,4],[0,5],[-10,6]] },
+      { c: "#5d994e", p: "#fb923c", pts: [[44,-25],[47,-25],[50,-13],[46,-15]] },
+      { c: "#9c8856", p: "#67e8f9", pts: [[26,41],[40,42],[48,47],[60,55],[60,68],[85,73],[115,73],[145,70],[170,66],[162,55],[142,54],[138,42],[128,36],[122,30],[114,22],[106,18],[108,11],[100,14],[98,2],[103,2],[98,16],[90,22],[85,20],[78,8],[72,20],[66,25],[55,25],[50,15],[43,12],[36,28],[35,36]] },
+      { c: "#65a34e", p: "#f97316", isIndia: true, pts: [[68,23],[71,28],[74,34],[78,35],[81,30],[88,28],[96,28],[93,22],[88,22],[85,19],[80,13],[77.5,8],[74,15],[72.5,21],[69,21]] },
+      { c: "#4e944f", p: "#f9a8d4", pts: [[79.8,9.5],[81.8,7.5],[80.5,5.9],[79.7,7.5]] },
+      { c: "#5b9a52", p: "#f43f5e", pts: [[130,31],[136,34],[141,38],[145,44],[141,44],[138,37],[132,33]] },
+      { c: "#3f8d4e", p: "#2dd4bf", pts: [[96,5],[105,-6],[115,-8],[110,-6],[100,0]] },
+      { c: "#3f8d4e", p: "#2dd4bf", pts: [[110,1],[118,5],[118,-2],[112,-3]] },
+      { c: "#c7894a", p: "#fde047", pts: [[114,-22],[122,-17],[132,-12],[142,-11],[150,-22],[153,-28],[148,-37],[138,-35],[128,-32],[115,-34],[113,-26]] },
+      { c: "#4e944f", p: "#fde047", pts: [[167,-46],[172,-43],[178,-37],[174,-35],[169,-43]] },
+      { c: "#e2edf7", p: "#e2e8f0", pts: [[-180,-72],[-120,-74],[-60,-65],[0,-70],[60,-68],[120,-67],[180,-72],[180,-90],[-180,-90]] }
+    ];
+
+    function lonLatToXY(lon, lat, w, h) {
+      return [((lon + 180) / 360) * w, ((90 - lat) / 180) * h];
+    }
+    function drawPoly(ctx, pts, w, h) {
+      ctx.beginPath();
+      pts.forEach(([lo, la], i) => {
+        const [x, y] = lonLatToXY(lo, la, w, h);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+    }
+
+    function createEarthTexture(mode) {
+      const w = 1024, h = 512;
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const ctx = cv.getContext('2d');
+
+      const og = ctx.createLinearGradient(0, 0, 0, h);
+      if (mode === 'political') {
+        og.addColorStop(0, '#1e4d7a'); og.addColorStop(0.5, '#0b5a8a'); og.addColorStop(1, '#1e4d7a');
+      } else if (mode === 'physical') {
+        og.addColorStop(0, '#0a2d52'); og.addColorStop(0.5, '#0b4f82'); og.addColorStop(1, '#0a2d52');
+      } else {
+        og.addColorStop(0, '#05152f'); og.addColorStop(0.5, '#062c5e'); og.addColorStop(1, '#05152f');
+      }
+      ctx.fillStyle = og; ctx.fillRect(0, 0, w, h);
+
+      // Ocean bathy noise
+      for (let i = 0; i < 800; i++) {
+        ctx.fillStyle = mode === 'satellite' ? 'rgba(56,189,248,0.04)' : 'rgba(255,255,255,0.03)';
+        ctx.beginPath(); ctx.arc(Math.random() * w, Math.random() * h, 4 + Math.random() * 18, 0, Math.PI * 2); ctx.fill();
+      }
+
+      continentPolys.forEach(item => {
+        drawPoly(ctx, item.pts, w, h);
+        if (mode === 'political') {
+          ctx.fillStyle = item.p; ctx.fill();
+          ctx.strokeStyle = 'rgba(15,23,42,0.8)'; ctx.lineWidth = item.isIndia ? 2.6 : 1.4; ctx.stroke();
+        } else if (mode === 'physical') {
+          ctx.fillStyle = item.c; ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1; ctx.stroke();
+        } else {
+          ctx.fillStyle = item.isIndia ? '#2f6d3d' : (item.c === '#e2edf7' || item.c === '#d9e8f5' ? '#dbeafe' : (item.c === '#c29b5b' || item.c === '#c7894a' ? '#b38a4e' : '#215435'));
+          ctx.fill();
+        }
+      });
+
+      // Relief & Mountain Shading
+      if (mode !== 'political') {
+        const ranges = [
+          { lon: 84, lat: 30, rx: 40, ry: 12, col: 'rgba(122,72,34,0.88)' }, // Himalayas
+          { lon: -69, lat: -22, rx: 8, ry: 55, col: 'rgba(115,68,34,0.82)' }, // Andes
+          { lon: -110, lat: 43, rx: 15, ry: 40, col: 'rgba(125,80,44,0.75)' }, // Rockies
+          { lon: 12, lat: 46, rx: 20, ry: 8, col: 'rgba(120,76,42,0.72)' },    // Alps
+          { lon: 13, lat: 23, rx: 78, ry: 22, col: 'rgba(218,180,104,0.72)' }, // Sahara
+          { lon: 71, lat: 27, rx: 13, ry: 10, col: 'rgba(227,188,108,0.8)' },  // Thar
+          { lon: 134, lat: -25, rx: 40, ry: 18, col: 'rgba(198,120,60,0.62)' } // Aus desert
+        ];
+        ranges.forEach(r => {
+          const [x, y] = lonLatToXY(r.lon, r.lat, w, h);
+          const rg = ctx.createRadialGradient(x, y, 2, x, y, r.rx);
+          rg.addColorStop(0, r.col); rg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.save(); ctx.translate(x, y); ctx.scale(1, r.ry / r.rx);
+          ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, r.rx, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        });
+      }
+
+      // Highlight Rajasthan inside India
+      const rajPts = [[69.5,27],[72,29.5],[74.5,30],[77.8,27.2],[76.8,24.6],[74.5,23.2],[71.2,24.8]];
+      drawPoly(ctx, rajPts, w, h);
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.9; ctx.stroke();
+
+      // Draw Mountain Range Dashed Lines in Physical Mode for India & Rajasthan
+      if (mode === 'physical') {
+        ctx.save();
+        ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.6;
+        // Aravalli line
+        const a1 = lonLatToXY(72.7, 24.5, w, h), a2 = lonLatToXY(77.1, 28.5, w, h);
+        ctx.beginPath(); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); ctx.stroke();
+        // Himalaya arc
+        const h1 = lonLatToXY(73, 35, w, h), h2 = lonLatToXY(95, 28.5, w, h);
+        ctx.beginPath(); ctx.moveTo(h1[0], h1[1]); ctx.quadraticCurveTo((h1[0]+h2[0])/2, h1[1]+20, h2[0], h2[1]); ctx.stroke();
+        ctx.restore();
+      }
+
+      // Subtle glowing city dots in Satellite Mode
+      if (mode === 'satellite') {
+        ctx.fillStyle = 'rgba(255,235,160,0.85)';
+        const cities = [[77.2,28.6],[72.8,19.1],[75.8,26.9],[88.3,22.6],[116.4,39.9],[139.7,35.7],[2.3,48.8],[0,51.5],[-74,40.7],[-118.2,34.0],[31.2,30.0],[55.3,25.2],[-46.6,-23.5],[151.2,-33.8]];
+        cities.forEach(([lo,la]) => {
+          const [x,y] = lonLatToXY(lo,la,w,h);
+          ctx.beginPath(); ctx.arc(x,y,2.2,0,Math.PI*2); ctx.fill();
+        });
+      }
+
+      // Political crisp labels
+      if (mode === 'political') {
+        ctx.save(); ctx.font = 'bold 12px "Noto Sans Devanagari", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(15,23,42,0.92)';
+        [["भारत",79,20],["राजस्थान",73.5,27],["एशिया",98,46],["चीन",105,35],["रूस",95,62],["अफ्रीका",20,6],["यूरोप",18,52],["उ. अमेरिका",-102,46],["द. अमेरिका",-58,-14],["ऑस्ट्रेलिया",134,-25]].forEach(([t,lo,la]) => {
+          const [x,y] = lonLatToXY(lo,la,w,h); ctx.fillText(t,x,y);
+        });
+        ctx.restore();
+      }
+
+      const tex = new THREE.CanvasTexture(cv); tex.needsUpdate = true; return tex;
+    }
+
+    function createCloudTexture() {
+      const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256;
+      const ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, 512, 256);
+      for (let i = 0; i < 140; i++) {
+        const x = Math.random() * 512, y = Math.random() * 256;
+        const r = 8 + Math.random() * 28;
+        const g = ctx.createRadialGradient(x, y, 2, x, y, r);
+        g.addColorStop(0, 'rgba(255,255,255,0.28)');
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.ellipse(x, y, r * 1.6, r * 0.7, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      return new THREE.CanvasTexture(cv);
+    }
+
+    function createPlanetTexture(colors, banded = true) {
+      const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128;
+      const ctx = cv.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 0, 128);
+      colors.forEach((c, i) => g.addColorStop(i / (colors.length - 1), c));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 128);
+      if (banded) {
+        for (let i = 0; i < 20; i++) {
+          ctx.fillStyle = `rgba(255,255,255,${0.05 + Math.random() * 0.09})`;
+          ctx.fillRect(0, Math.random() * 128, 256, 2 + Math.random() * 5);
+        }
+      } else {
+        for (let i = 0; i < 50; i++) {
+          ctx.fillStyle = `rgba(0,0,0,${0.08 + Math.random() * 0.14})`;
+          ctx.beginPath(); ctx.arc(Math.random() * 256, Math.random() * 128, 2 + Math.random() * 8, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      return new THREE.CanvasTexture(cv);
+    }
+
+    function createGlowSprite(c1, c2, c3 = 'rgba(0,0,0,0)') {
+      const cv = document.createElement('canvas'); cv.width = 256; cv.height = 256;
+      const ctx = cv.getContext('2d');
+      const g = ctx.createRadialGradient(128, 128, 6, 128, 128, 128);
+      g.addColorStop(0, c1); g.addColorStop(0.28, c2); g.addColorStop(1, c3);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256);
+      return new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    }
+
+    // =========================================================================
+    // 3. THREE.JS SCENE: BRIGHT SUN + REALISTIC EARTH + CLOUDS + ISS + PLANETS
+    // =========================================================================
+    const wrap = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 350);
+    let camDistance = 2.95, targetCamDistance = 2.95;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x01040c, 1);
+    wrap.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0x88b0e0, 0.78));
+    const sunLight = new THREE.DirectionalLight(0xfff4d6, 1.5);
+    sunLight.position.set(-14, 5.5, 8);
+    scene.add(sunLight);
+
+    // Stars
+    const starGeo = new THREE.BufferGeometry();
+    const sPos = new Float32Array(3200 * 3);
+    for (let i = 0; i < 3200; i++) {
+      const r = 42 + Math.random() * 90, t = Math.random() * Math.PI * 2, p = Math.acos(2 * Math.random() - 1);
+      sPos[i*3] = r*Math.sin(p)*Math.cos(t); sPos[i*3+1] = r*Math.cos(p); sPos[i*3+2] = r*Math.sin(p)*Math.sin(t);
+    }
+    starGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xf1f5f9, size: 0.24, transparent: true, opacity: 0.9 }));
+    scene.add(stars);
+
+    // Prominent Realistic Sun in Upper-Left Space
+    const sunGroup = new THREE.Group();
+    sunGroup.position.set(-11.5, 4.4, -14);
+    const sunMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(2.6, 36, 36),
+      new THREE.MeshBasicMaterial({ map: createPlanetTexture(['#ffffff', '#fff29c', '#f59e0b', '#ea580c', '#fde047'], true) })
+    );
+    sunGroup.add(sunMesh);
+    const sunCorona1 = createGlowSprite('rgba(255,250,200,1)', 'rgba(251,146,60,0.65)');
+    sunCorona1.scale.set(11.5, 11.5, 1); sunGroup.add(sunCorona1);
+    const sunCorona2 = createGlowSprite('rgba(255,220,120,0.45)', 'rgba(234,88,12,0.18)');
+    sunCorona2.scale.set(22, 22, 1); sunGroup.add(sunCorona2);
+    scene.add(sunGroup);
+
+    // Solar System Planets in Background
+    const bgPlanets = [];
+    function addBgPlanet(radius, dist, speed, angle0, colors, banded, hasRing) {
+      const pts = [];
+      for (let i = 0; i <= 96; i++) {
+        const a = (i / 96) * Math.PI * 2;
+        pts.push(new THREE.Vector3(Math.cos(a)*dist, Math.sin(a)*dist*0.14, Math.sin(a)*dist));
+      }
+      scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.1 })));
+      const g = new THREE.Group();
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 24, 24), new THREE.MeshStandardMaterial({ map: createPlanetTexture(colors, banded), roughness: 0.8 }));
+      g.add(mesh);
+      if (hasRing) {
+        const ring = new THREE.Mesh(new THREE.RingGeometry(radius*1.45, radius*2.3, 48), new THREE.MeshBasicMaterial({ color: 0xe6d3a3, side: THREE.DoubleSide, transparent: true, opacity: 0.78 }));
+        ring.rotation.x = Math.PI / 2.4; g.add(ring);
+      }
+      scene.add(g); bgPlanets.push({ group: g, mesh, dist, speed, angle: angle0 });
+    }
+    addBgPlanet(0.28, 7.8, 0.0022, 0.7, ['#9ca3af','#6b7280','#9ca3af'], false, false);
+    addBgPlanet(0.42, 10.2, 0.0017, 2.5, ['#fde68a','#d97706','#fef3c7'], true, false);
+    addBgPlanet(0.40, 12.6, 0.0013, 4.1, ['#ef4444','#b45309','#7f1d1d'], false, false);
+    addBgPlanet(1.05, 16.5, 0.0009, 5.2, ['#d6b892','#b4693d','#f5e1c8','#a0522d'], true, false);
+    addBgPlanet(0.82, 20.5, 0.0007, 1.3, ['#f3e5ab','#d4b483','#b89b6a'], true, true);
+
+    // Central Realistic Earth
+    const earthGroup = new THREE.Group();
+    scene.add(earthGroup);
+
+    const textures = {
+      physical: createEarthTexture('physical'),
+      political: createEarthTexture('political'),
+      satellite: createEarthTexture('satellite')
+    };
+    const earthMat = new THREE.MeshPhongMaterial({ map: textures.physical, shininess: 18, specular: new THREE.Color(0x285580) });
+    const earthMesh = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 64), earthMat);
+    earthGroup.add(earthMesh);
+
+    // Rotating Clouds Layer
+    const cloudMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(1.012, 48, 48),
+      new THREE.MeshPhongMaterial({ map: createCloudTexture(), transparent: true, opacity: 0.55, depthWrite: false })
+    );
+    earthGroup.add(cloudMesh);
+
+    // Atmosphere Glow
+    const atmoGlow = createGlowSprite('rgba(56,189,248,0.06)', 'rgba(14,165,233,0.42)');
+    atmoGlow.scale.set(2.92, 2.92, 1); scene.add(atmoGlow);
+
+    // Lat/Long + Pressure Belt Rings
+    const gridGroup = new THREE.Group();
+    earthGroup.add(gridGroup);
+    function addLatRing(latDeg, color, opacity) {
+      const phi = (90 - latDeg) * Math.PI / 180;
+      const r = 1.007 * Math.sin(phi), y = 1.007 * Math.cos(phi);
+      const pts = [];
+      for (let i = 0; i <= 72; i++) { const a = (i/72)*Math.PI*2; pts.push(new THREE.Vector3(r*Math.cos(a), y, r*Math.sin(a))); }
+      gridGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color, transparent: true, opacity })));
+    }
+    addLatRing(0, 0x38bdf8, 0.9);       // Equator
+    addLatRing(23.5, 0xfbbf24, 0.95);   // Tropic of Cancer
+    addLatRing(-23.5, 0xf43f5e, 0.85);  // Tropic of Capricorn
+    addLatRing(32, 0xfde047, 0.35);     // Subtropical High Belt N
+    addLatRing(-32, 0xfde047, 0.35);    // Subtropical High Belt S
+    addLatRing(62, 0x67e8f9, 0.35);     // Subpolar Low Belt N
+    addLatRing(-62, 0x67e8f9, 0.35);    // Subpolar Low Belt S
+
+    // Orbiting Moon
+    const moonMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.18, 24, 24),
+      new THREE.MeshStandardMaterial({ map: createPlanetTexture(['#e5e7eb','#9ca3af','#6b7280'], false), roughness: 0.95 })
+    );
+    scene.add(moonMesh);
+
+    // =========================================================================
+    // 4. INTERNATIONAL SPACE STATION (ISS) 3D MODEL
+    // =========================================================================
+    const issGroup = new THREE.Group();
+    const issOrbitPts = [];
+    for (let i = 0; i <= 96; i++) {
+      const a = (i/96)*Math.PI*2;
+      issOrbitPts.push(new THREE.Vector3(Math.cos(a)*1.38, Math.sin(a)*0.68, Math.sin(a)*1.24));
+    }
+    scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(issOrbitPts), new THREE.LineBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.32 })));
+
+    // Central Truss
+    const truss = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.014, 0.014), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.7, roughness: 0.3 }));
+    issGroup.add(truss);
+    // Pressurized Modules
+    const mod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.11, 12), new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.5, roughness: 0.35 }));
+    mod.rotation.x = Math.PI / 2; issGroup.add(mod);
+    // 4 Golden Solar Panel Arrays
+    const panelMat = new THREE.MeshStandardMaterial({ color: 0xd97706, emissive: 0x78350f, emissiveIntensity: 0.35, metalness: 0.6, roughness: 0.25 });
+    [-0.10, -0.06, 0.06, 0.10].forEach(xOff => {
+      const p1 = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.004, 0.13), panelMat);
+      p1.position.set(xOff, 0, 0); issGroup.add(p1);
+    });
+    // Blinking green beacon
+    const issBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.014, 10, 10), new THREE.MeshBasicMaterial({ color: 0x4ade80 }));
+    issBeacon.position.set(0, 0.024, 0); issGroup.add(issBeacon);
+    scene.add(issGroup);
+
+    // =========================================================================
+    // 5. STUDY PINS ON EARTH
+    // =========================================================================
+    function latLonToVec3(lat, lon, r = 1.02) {
+      const phi = (90 - lat) * Math.PI / 180;
+      const theta = (lon + 180) * Math.PI / 180;
+      return new THREE.Vector3(-r*Math.sin(phi)*Math.cos(theta), r*Math.cos(phi), r*Math.sin(phi)*Math.sin(theta));
+    }
+
+    const pinMeshes = [];
+    let activeTopicId = 'rj_guru';
+    topics.filter(t => !t.isISS && !t.isSpace && !t.isMoon).forEach(t => {
+      const pos = latLonToVec3(t.lat, t.lon, 1.02);
+      const pinSize = t.scope === 'country' ? 0.016 : 0.023;
+      const pin = new THREE.Mesh(new THREE.SphereGeometry(pinSize, 12, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(t.color) }));
+      pin.position.copy(pos); pin.userData = { topic: t };
+      earthGroup.add(pin); pinMeshes.push(pin);
+
+      const ring = new THREE.Mesh(new THREE.RingGeometry(pinSize*1.2, pinSize*1.9, 20), new THREE.MeshBasicMaterial({ color: 0xfef08a, side: THREE.DoubleSide, transparent: true, opacity: 0.7 }));
+      ring.position.copy(pos.clone().multiplyScalar(1.002)); ring.lookAt(pos.clone().multiplyScalar(2));
+      pin.userData.ring = ring; earthGroup.add(ring);
+    });
+
+    // Rotation & Controls
+    function getRot(lat, lon) { return { x: lat * Math.PI / 180, y: -(lon + 90) * Math.PI / 180 }; }
+    const startR = getRot(24.65, 72.78);
+    let rotX = startR.x, rotY = startR.y, targetRotX = rotX, targetRotY = rotY;
+    let autoSpin = false, isDragging = false, lastX = 0, lastY = 0, dragDist = 0;
+
+    const raycaster = new THREE.Raycaster();
+    const mouseVec = new THREE.Vector2();
+    const tooltip = document.getElementById('pinTooltip');
+
+    function startDrag(x, y) { isDragging = true; lastX = x; lastY = y; dragDist = 0; }
+    function moveDrag(x, y) {
+      if (!isDragging) {
+        mouseVec.x = (x / window.innerWidth) * 2 - 1; mouseVec.y = -(y / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(mouseVec, camera);
+        const hits = raycaster.intersectObjects(pinMeshes);
+        if (hits.length > 0) {
+          const t = hits[0].object.userData.topic;
+          tooltip.style.display = 'block'; tooltip.style.left = x + 'px'; tooltip.style.top = y + 'px';
+          tooltip.textContent = `${t.icon} ${t.title}`; wrap.style.cursor = 'pointer';
+        } else { tooltip.style.display = 'none'; wrap.style.cursor = 'grab'; }
+        return;
+      }
+      const dx = x - lastX, dy = y - lastY;
+      dragDist += Math.abs(dx) + Math.abs(dy);
+      targetRotY += dx * 0.0065; targetRotX = Math.max(-1.35, Math.min(1.35, targetRotX + dy * 0.0065));
+      lastX = x; lastY = y;
+    }
+    function endDrag(x, y) {
+      isDragging = false;
+      if (dragDist < 6) {
+        mouseVec.x = (x / window.innerWidth) * 2 - 1; mouseVec.y = -(y / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(mouseVec, camera);
+        const hits = raycaster.intersectObjects(pinMeshes);
+        if (hits.length > 0) selectTopic(hits[0].object.userData.topic);
+      }
+    }
+
+    wrap.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+    window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+    window.addEventListener('mouseup', e => endDrag(e.clientX, e.clientY));
+
+    let pinchStart = null;
+    wrap.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+      else if (e.touches.length === 2) { isDragging = false; pinchStart = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); }
+    }, { passive: true });
+    wrap.addEventListener('touchmove', e => {
+      if (e.touches.length === 1) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+      else if (e.touches.length === 2 && pinchStart) {
+        const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        targetCamDistance = Math.max(1.7, Math.min(11, targetCamDistance - (d - pinchStart) * 0.01));
+        pinchStart = d;
+      }
+    }, { passive: true });
+    wrap.addEventListener('touchend', e => { if (e.changedTouches.length === 1) endDrag(e.changedTouches[0].clientX, e.changedTouches[0].clientY); pinchStart = null; });
+    wrap.addEventListener('wheel', e => { targetCamDistance = Math.max(1.7, Math.min(11, targetCamDistance + e.deltaY * 0.0022)); }, { passive: true });
+
+    // =========================================================================
+    // 6. UI RENDERING + SEARCH
+    // =========================================================================
+    let currentTab = 'raj';
+    let searchQuery = '';
+
+    function renderList() {
+      const list = document.getElementById('topicList');
+      list.innerHTML = '';
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = q
+        ? topics.filter(t => (t.title + ' ' + t.sub + ' ' + t.text + ' ' + t.exam).toLowerCase().includes(q))
+        : topics.filter(t => t.scope === currentTab);
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<div style="padding:14px; font-size:0.75rem; color:#94a3b8; text-align:center;">कोई परिणाम नहीं मिला। कृपया दूसरा शब्द खोजें।</div>';
+        return;
+      }
+
+      filtered.forEach(t => {
+        const div = document.createElement('div');
+        div.className = 'topic-item' + (t.id === activeTopicId ? ' active' : '');
+        div.innerHTML = `
+          <div class="t-icon" style="background:${t.color}28; border:1px solid ${t.color}66;">${t.icon}</div>
+          <div class="t-info">
+            <h3>${t.title}</h3>
+            <p>${t.sub}</p>
+          </div>`;
+        div.addEventListener('click', () => selectTopic(t));
+        list.appendChild(div);
+      });
+    }
+
+    function selectTopic(t) {
+      activeTopicId = t.id;
+      const b = document.getElementById('dBadge');
+      const mapCls = { world: 'b-world', country: 'b-country', india: 'b-india', raj: 'b-raj', space: 'b-space' };
+      const mapLbl = { world: '🌍 विश्व भूगोल GK', country: '🏳️ विश्व का देश', india: '🇮🇳 भारत भूगोल/पर्वत', raj: '🏰 राजस्थान पर्वत/भौतिक भाग', space: '🚀 अंतरिक्ष / ISS' };
+      b.className = 'scope-badge ' + mapCls[t.scope];
+      b.textContent = mapLbl[t.scope];
+      document.getElementById('dTitle').textContent = t.title;
+      document.getElementById('dCoord').textContent = (t.isISS || t.isSpace || t.isMoon) ? 'अंतरिक्ष कक्षा' : `${Math.abs(t.lat).toFixed(1)}°${t.lat>=0?'N':'S'}, ${Math.abs(t.lon).toFixed(1)}°${t.lon>=0?'E':'W'}`;
+      document.getElementById('dSub').textContent = t.sub;
+      document.getElementById('dText').textContent = t.text;
+      document.getElementById('dExam').innerHTML = `<strong>परीक्षा बिंदु:</strong> ${t.exam}`;
+
+      if (t.isISS) { targetCamDistance = 3.55; }
+      else if (t.isSpace) { targetCamDistance = 8.4; }
+      else if (t.isMoon) { targetCamDistance = 4.9; }
+      else {
+        const r = getRot(t.lat, t.lon);
+        targetRotX = r.x; targetRotY = r.y;
+        targetCamDistance = t.zoom || 2.35;
+      }
+      autoSpin = false;
+      document.getElementById('spinBtn').textContent = '▶️ घुमाएं';
+      document.getElementById('spinBtn').classList.remove('toggle-on');
+
+      if (!searchQuery && currentTab !== t.scope) {
+        currentTab = t.scope;
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === currentTab));
+      }
+      renderList();
+    }
+
+    document.querySelectorAll('.ctrl-btn[data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ctrl-btn[data-mode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        earthMat.map = textures[btn.dataset.mode]; earthMat.needsUpdate = true;
+      });
+    });
+
+    document.getElementById('gridBtn').addEventListener('click', function() { gridGroup.visible = !gridGroup.visible; this.classList.toggle('toggle-on', gridGroup.visible); });
+    document.getElementById('cloudBtn').addEventListener('click', function() { cloudMesh.visible = !cloudMesh.visible; this.classList.toggle('toggle-on', cloudMesh.visible); });
+    document.getElementById('spinBtn').addEventListener('click', function() { autoSpin = !autoSpin; this.textContent = autoSpin ? '⏸️ रोकें' : '▶️ घुमाएं'; this.classList.toggle('toggle-on', autoSpin); });
+    document.getElementById('issFocusBtn').addEventListener('click', () => { const iss = topics.find(t => t.id === 'sp_iss'); if (iss) selectTopic(iss); });
+    document.getElementById('spaceZoomBtn').addEventListener('click', () => { targetCamDistance = targetCamDistance > 5.2 ? 2.95 : 8.2; });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        searchQuery = ''; document.getElementById('searchInput').value = '';
+        currentTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === currentTab));
+        renderList();
+      });
+    });
+    document.getElementById('searchInput').addEventListener('input', e => { searchQuery = e.target.value; renderList(); });
+    document.getElementById('drawerToggleBtn').addEventListener('click', function() {
+      const p = document.getElementById('studyPanel'); p.classList.toggle('collapsed');
+      this.textContent = p.classList.contains('collapsed') ? '📚 सूची खोलें' : '📚 सूची छुपाएं';
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Animation Loop
+    let moonAngle = 0.8, issAngle = 0.5;
+    function animate(time) {
+      requestAnimationFrame(animate);
+      if (autoSpin && !isDragging) targetRotY += 0.0026;
+
+      rotX += (targetRotX - rotX) * 0.08; rotY += (targetRotY - rotY) * 0.08;
+      earthGroup.rotation.x = rotX; earthGroup.rotation.y = rotY;
+      cloudMesh.rotation.y += 0.00045;
+
+      camDistance += (targetCamDistance - camDistance) * 0.08;
+      camera.position.set(0, 0.22, camDistance);
+      camera.lookAt(0.28, -0.02, 0);
+
+      const pulse = 1 + Math.sin(time * 0.006) * 0.28;
+      pinMeshes.forEach(pin => {
+        const isAct = pin.userData.topic.id === activeTopicId;
+        pin.scale.setScalar(isAct ? 1.75 : 0.9);
+        pin.userData.ring.scale.setScalar(isAct ? pulse * 1.6 : 0.75);
+        pin.userData.ring.material.opacity = isAct ? 0.98 : 0.24;
+      });
+
+      moonAngle += 0.0038;
+      moonMesh.position.set(Math.cos(moonAngle)*2.4, Math.sin(moonAngle)*0.22, Math.sin(moonAngle)*2.4);
+      moonMesh.rotation.y += 0.003;
+
+      issAngle += 0.0085;
+      issGroup.position.set(Math.cos(issAngle)*1.38, Math.sin(issAngle)*0.68, Math.sin(issAngle)*1.24);
+      issGroup.lookAt(0, 0, 0);
+      issBeacon.visible = (Math.floor(time / 400) % 2) === 0;
+
+      bgPlanets.forEach(bp => {
+        bp.angle += bp.speed;
+        bp.group.position.set(Math.cos(bp.angle)*bp.dist, Math.sin(bp.angle)*bp.dist*0.14, Math.sin(bp.angle)*bp.dist);
+        bp.mesh.rotation.y += 0.005;
+      });
+
+      sunMesh.rotation.y += 0.0012;
+      stars.rotation.y += 0.0001;
+      renderer.render(scene, camera);
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === currentTab));
+    renderList();
+    animate(0);
+  </script>
+</body>
+</html>

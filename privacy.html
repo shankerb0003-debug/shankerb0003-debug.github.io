@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-5793307297750318">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="भूगोल एटलस (Bhoogol Atlas) की गोपनीयता नीति, Google AdSense DART कुकी और उपयोगकर्ता डेटा सुरक्षा नियम।" />
@@ -25,6 +26,8 @@
       <nav class="flex items-center gap-1.5 overflow-x-auto pb-1">
           <a href="index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-slate-800 text-slate-200 hover:bg-slate-700">🏠 मुख्य एटलस</a>
           <a href="pressure_belts.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-slate-800 text-slate-200 hover:bg-slate-700">🌐 वायुदाब पेटियाँ</a>
+        <a href="world_globe.html" class="px-2.5 py-1 rounded-lg bg-cyan-700 hover:bg-cyan-600 text-white font-bold whitespace-nowrap transition">🌍 3D ग्लोब</a>
+        <button type="button" id="baFollowNavBtn" onclick="openFollowModal()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold whitespace-nowrap transition">🔔 फ़ॉलो करें</button>
           <a href="rajasthan_forts.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-slate-800 text-slate-200 hover:bg-slate-700">🏰 राजस्थान के दुर्ग</a>
           <a href="rajasthan_rivers.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-slate-800 text-slate-200 hover:bg-slate-700">🌊 राजस्थान की नदियाँ</a>
           <a href="aravalli_passes.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-slate-800 text-slate-200 hover:bg-slate-700">⛰️ अरावली व दर्रे</a>
@@ -66,5 +69,47 @@
       <div class="text-[11px] text-slate-400">© 2026 Bhawani Shankar • निःशुल्क हिंदी प्रतियोगी परीक्षा अध्ययन पोर्टल</div>
     </div>
   </footer>
+
+<div id="baFollowModal" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(2,6,23,0.72);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;">
+  <div style="max-width:420px;width:100%;background:#0f172a;color:#f8fafc;border:1px solid rgba(56,189,248,0.4);border-radius:16px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,0.6);font-family:'Noto Sans Devanagari',system-ui,sans-serif;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h3 style="font-size:1.05rem;font-weight:800;margin:0;color:#7dd3fc;">🔔 भूगोल एटलस को फ़ॉलो करें</h3>
+      <button type="button" onclick="closeFollowModal()" style="background:none;border:none;color:#cbd5e1;font-size:1.25rem;cursor:pointer;line-height:1;">✕</button>
+    </div>
+    <p style="font-size:0.83rem;color:#cbd5e1;line-height:1.5;margin:0 0 12px;">अपडेट्स व नए मानचित्रों की सूचना के लिए नीचे दिए किसी भी विकल्प से सीधे जुड़ें:</p>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <a href="mailto:pawanrawat8505@gmail.com?subject=Bhoogol%20Atlas%20Follow%20%26%20Updates&body=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%AD%E0%A4%B5%E0%A4%BE%E0%A4%A8%E0%A5%80%20%E0%A4%B6%E0%A4%82%E0%A4%95%E0%A4%B0%20%E0%A4%9C%E0%A5%80%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%AD%E0%A5%82%E0%A4%97%E0%A5%8B%E0%A4%B2%20%E0%A4%8F%E0%A4%9F%E0%A4%B2%E0%A4%B8%20%E0%A4%B8%E0%A5%87%20%E0%A4%9C%E0%A5%81%E0%A4%A1%E0%A4%BC%E0%A4%A8%E0%A4%BE%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A4%BE%2F%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4" style="text-align:center;padding:10px;border-radius:10px;background:#10b981;color:#fff;font-weight:700;text-decoration:none;font-size:0.86rem;">📩 ईमेल से फ़ॉलो अनुरोध भेजें (सूचना मिलेगी)</a>
+      <button type="button" onclick="shareBhoogolSite()" style="padding:10px;border-radius:10px;background:#0284c7;color:#fff;font-weight:700;border:none;cursor:pointer;font-size:0.86rem;">🔗 वेबसाइट लिंक कॉपी / शेयर करें</button>
+      <a href="tel:+919772743023" style="text-align:center;padding:10px;border-radius:10px;background:rgba(255,255,255,0.1);color:#f8fafc;font-weight:700;text-decoration:none;font-size:0.86rem;">📞 सीधे संपर्क करें (+91 9772743023)</a>
+    </div>
+    <p id="baShareMsg" style="font-size:0.75rem;color:#86efac;text-align:center;margin:8px 0 0;min-height:1em;"></p>
+  </div>
+</div>
+
+<script id="baFollowScript">
+function openFollowModal() {
+  var m = document.getElementById('baFollowModal');
+  if (m) m.style.display = 'flex';
+}
+function closeFollowModal() {
+  var m = document.getElementById('baFollowModal');
+  if (m) m.style.display = 'none';
+}
+function shareBhoogolSite() {
+  var url = 'https://shankerb0003-debug.github.io/';
+  var msg = document.getElementById('baShareMsg');
+  if (navigator.share) {
+    navigator.share({ title: 'भूगोल एटलस (Bhoogol Atlas)', text: 'विश्व, भारत व राजस्थान का 3D इंटरैक्टिव हिंदी भूगोल एटलस', url: url }).catch(function(){});
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function() {
+      if (msg) msg.textContent = '✅ वेबसाइट लिंक कॉपी हो गया!';
+      else alert('वेबसाइट लिंक कॉपी हो गया: ' + url);
+    }).catch(function(){ alert(url); });
+  } else {
+    alert('वेबसाइट लिंक: ' + url);
+  }
+}
+</script>
+
 </body>
 </html>
