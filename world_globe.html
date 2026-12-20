@@ -25,20 +25,20 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 100%; height: 100%; overflow: hidden;
+      width: 100%; min-height: 100%; overflow-x: hidden; overflow-y: auto; scroll-behavior: smooth;
       background: var(--bg); color: var(--text);
       font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
     }
 
     #canvas-wrap {
-      position: fixed; inset: 0; z-index: 1;
+      position: absolute; inset: 0; z-index: 1;
       cursor: grab; touch-action: none;
     }
     #canvas-wrap:active { cursor: grabbing; }
 
     /* Top Header */
     .top-bar {
-      position: fixed; top: 10px; left: 10px; right: 10px; z-index: 20;
+      position: absolute; top: 10px; left: 10px; right: 10px; z-index: 20;
       display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between; gap: 8px; pointer-events: none;
     }
@@ -89,7 +89,7 @@
 
     /* Right Panel */
     .study-panel {
-      position: fixed; top: 72px; right: 10px; bottom: 10px; width: 360px; z-index: 20;
+      position: absolute; top: 72px; right: 10px; bottom: 10px; width: 360px; z-index: 20;
       background: var(--panel); backdrop-filter: blur(14px);
       border: 1px solid var(--border); border-radius: 16px;
       display: flex; flex-direction: column; overflow: hidden;
@@ -99,7 +99,7 @@
     .study-panel.collapsed { transform: translateX(calc(100% + 22px)); }
 
     .drawer-toggle {
-      position: fixed; bottom: 14px; right: 14px; z-index: 25;
+      position: absolute; bottom: 14px; right: 14px; z-index: 25;
       background: linear-gradient(135deg, #0284c7, #0d9488);
       color: #fff; border: 1px solid rgba(255, 255, 255, 0.3);
       font-family: inherit; font-size: 0.76rem; font-weight: 800;
@@ -195,7 +195,7 @@
 
     /* Bottom-left Legend */
     .space-hud {
-      position: fixed; bottom: 10px; left: 10px; z-index: 15;
+      position: absolute; bottom: 10px; left: 10px; z-index: 15;
       background: rgba(5, 13, 28, 0.8); backdrop-filter: blur(8px);
       border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 10px; padding: 6px 11px;
@@ -225,10 +225,119 @@
       .brand-title { font-size: 0.82rem; }
       .ctrl-btn { font-size: 0.64rem; padding: 4px 7px; }
     }
+  
+    .globe-hero {
+      position: relative;
+      width: 100%;
+      height: 92vh;
+      min-height: 560px;
+      overflow: hidden;
+      background: var(--bg);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .scroll-guide-btn {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 22;
+      background: rgba(14, 165, 233, 0.92);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+      white-space: nowrap;
+    }
+    .study-article {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 18px 42px;
+      background: #061022;
+      color: #e2e8f0;
+      line-height: 1.75;
+    }
+    .study-article h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    .study-article h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #fde68a;
+      margin: 22px 0 8px;
+      border-left: 4px solid #0ea5e9;
+      padding-left: 10px;
+    }
+    .study-article p {
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+      color: #cbd5e1;
+    }
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin: 12px 0 18px;
+    }
+    .study-card {
+      background: #0d1d36;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .study-card h3 {
+      font-size: 0.98rem;
+      color: #38bdf8;
+      margin-bottom: 6px;
+    }
+    .study-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 0.88rem;
+      background: #0b182e;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .study-table th, .study-table td {
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .study-table th {
+      background: #0f294a;
+      color: #fde68a;
+      font-weight: 700;
+    }
+    .portal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .portal-links a {
+      background: #0f294a;
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 7px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
   </style>
 </head>
 <body>
 
+  <section class="globe-hero" aria-label="इंटरैक्टिव 3D अंतरिक्ष ग्लोब">
   <div id="canvas-wrap"></div>
   <div id="pinTooltip"></div>
 
@@ -289,6 +398,99 @@
 
     <div class="topic-list" id="topicList"></div>
   </aside>
+  <a href="#studyGuide" class="scroll-guide-btn">⬇️ परीक्षा अध्ययन नोट्स पढ़ें</a>
+  </section>
+
+  <main id="studyGuide" class="study-article">
+    <h1>भूगोल एटलस 3D अंतरिक्ष ग्लोब — विश्व, भारत और राजस्थान का संपूर्ण भूगोल अध्ययन</h1>
+    <p>
+      <strong>भूगोल एटलस (Bhoogol Atlas)</strong> का यह इंटरैक्टिव 3D अंतरिक्ष ग्लोब UPSC, RAS, RPSC 1st/2nd/3rd Grade, शिक्षक, CET और पुस्तकालयाध्यक्ष (Librarian) जैसी प्रतियोगी परीक्षाओं की तैयारी करने वाले विद्यार्थियों के लिए तैयार किया गया है। इस पृष्ठ पर विद्यार्थी एक ही स्थान पर पृथ्वी की प्राकृतिक बनावट, राजनैतिक सीमाएँ, कर्क–मकर–विषुवत रेखाएँ, वायुदाब पेटियाँ, विश्व की प्रमुख जलसंधियाँ, महासागरीय जलधाराएँ, भारत की पर्वत श्रेणियाँ और राजस्थान की अरावली चोटियों को त्रि-आयामी (3D) रूप में समझ सकते हैं।
+    </p>
+
+    <h2>1. सौरमंडल, पृथ्वी की गतियाँ और अंतर्राष्ट्रीय अंतरिक्ष स्टेशन (ISS)</h2>
+    <div class="study-grid">
+      <div class="study-card">
+        <h3>☀️ सूर्य एवं पृथ्वी पर प्रकाश</h3>
+        <p>सूर्य सौरमंडल के केंद्र में स्थित एक G-टाइप तारा है, जो पृथ्वी पर दिन-रात, ऋतु परिवर्तन और वायुदाब पेटियों की उत्पत्ति का मुख्य ऊर्जा स्रोत है। सूर्य से पृथ्वी की औसत दूरी लगभग 14.96 करोड़ किलोमीटर (1 खगोलीय इकाई) है और सूर्य का प्रकाश पृथ्वी तक पहुँचने में लगभग 8 मिनट 20 सेकंड का समय लगता है।</p>
+      </div>
+      <div class="study-card">
+        <h3>🚀 अंतर्राष्ट्रीय अंतरिक्ष स्टेशन (ISS)</h3>
+        <p>अंतर्राष्ट्रीय अंतरिक्ष स्टेशन पृथ्वी की सतह से लगभग 408 किलोमीटर की ऊँचाई पर निम्न भू-कक्षा (Low Earth Orbit) में परिक्रमा करने वाली सबसे बड़ी मानव-निर्मित अंतरिक्ष प्रयोगशाला है। इसकी गति लगभग 27,600 किलोमीटर प्रति घंटा है और यह लगभग 90 मिनट में पृथ्वी का एक पूरा चक्कर लगा लेता है।</p>
+      </div>
+      <div class="study-card">
+        <h3>🌙 चंद्रमा एवं ज्वार-भाटा</h3>
+        <p>चंद्रमा पृथ्वी का एकमात्र प्राकृतिक उपग्रह है, जिसकी औसत दूरी लगभग 3,84,400 किलोमीटर है। पृथ्वी और चंद्रमा के गुरुत्वाकर्षण बल से महासागरों में ज्वार-भाटा उत्पन्न होते हैं। भारत का चंद्रयान-3 मिशन वर्ष 2023 में चंद्रमा के दक्षिणी ध्रुव क्षेत्र में सफलतापूर्वक उतरने वाला पहला मिशन बना।</p>
+      </div>
+    </div>
+
+    <h2>2. विश्व भूगोल के अनिवार्य परीक्षा बिंदु (जलसंधियाँ, घास मैदान, जलधाराएँ व वायुदाब)</h2>
+    <p>
+      प्रतियोगी परीक्षाओं में विश्व भूगोल से बार-बार महासागरीय जलधाराओं, मरुस्थलों, जलसंधियों और घास के मैदानों पर प्रश्न पूछे जाते हैं। अधिकांश उष्ण मरुस्थल (जैसे सहारा, अटाकामा, कालाहारी और ग्रेट विक्टोरिया) 15° से 30° अक्षांश के मध्य महाद्वीपों के पश्चिमी भागों में ठंडी महासागरीय जलधाराओं और उपोष्ण उच्च वायुदाब की स्थिति के कारण विकसित हुए हैं।
+    </p>
+    <table class="study-table">
+      <thead>
+        <tr>
+          <th>विषय वर्ग</th>
+          <th>प्रमुख उदाहरण एवं स्थिति</th>
+          <th>परीक्षा-उपयोगी मुख्य तथ्य</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>प्रमुख जलसंधियाँ</strong></td>
+          <td>जिब्राल्टर, बेरिंग, मलक्का, होर्मुज, बाब-अल-मंदेब, पाक, डोवर, डेविस</td>
+          <td>जिब्राल्टर को 'भूमध्य सागर की कुंजी' और बाब-अल-मंदेब को 'आँसुओं का द्वार' कहते हैं। बेरिंग के समानांतर अंतर्राष्ट्रीय तिथि रेखा गुज़रती है।</td>
+        </tr>
+        <tr>
+          <td><strong>शीतोष्ण घास मैदान</strong></td>
+          <td>प्रेयरी (उ. अमेरिका), पंपास (अर्जेंटीना), वेल्ड (द. अफ्रीका), डाउंस (ऑस्ट्रेलिया), स्टेपी (यूरेशिया)</td>
+          <td>गेहूँ उत्पादन के कारण इन्हें 'विश्व की रोटी की डलिया' कहा जाता है। यूक्रेन के स्टेपी क्षेत्र में उपजाऊ काली चर्नोज़म मिट्टी मिलती है।</td>
+        </tr>
+        <tr>
+          <td><strong>उष्णकटिबंधीय घास मैदान</strong></td>
+          <td>सवाना (अफ्रीका), कंपोज़ (ब्राज़ील), लानोज़ (वेनेजुएला)</td>
+          <td>सवाना को 'पार्क लैंड' और बड़े शिकार की भूमि कहा जाता है। ये विषुवत रेखा व कर्क/मकर रेखा के मध्य फैले हैं।</td>
+        </tr>
+        <tr>
+          <td><strong>वायुदाब पेटियाँ व नियम</strong></td>
+          <td>विषुवतरेखीय निम्न दाब (डोलड्रम), उपोष्ण उच्च दाब (अश्व अक्षांश), उपध्रुवीय निम्न व ध्रुवीय उच्च दाब</td>
+          <td>कोरिऑलिस बल विषुवत रेखा पर शून्य व ध्रुवों पर अधिकतम होता है। फेरल के नियम से उत्तरी गोलार्द्ध में पवनें दाईं ओर व दक्षिणी गोलार्द्ध में बाईं ओर मुड़ती हैं।</td>
+        </tr>
+        <tr>
+          <td><strong>जलधाराएँ व एल-नीनो</strong></td>
+          <td>गर्म: गल्फ स्ट्रीम, क्यूरोशियो; ठंडी: लैब्राडोर, पेरू (हंबोल्ट), कनारी</td>
+          <td>एल-नीनो भारतीय मानसून को कमजोर करता है जबकि ला-नीना अच्छे मानसून में सहायक होता है। गल्फ स्ट्रीम व लैब्राडोर के संगम से ग्रांड बैंक मत्स्य क्षेत्र बनता है।</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. भारत एवं राजस्थान के प्रमुख पर्वत, चोटियाँ और भौतिक विभाग</h2>
+    <p>
+      भारत के भौतिक भूगोल में उत्तर में नवीन वलित हिमालय पर्वतमाला (सर्वोच्च चोटी K2 — 8,611 मी., कंचनजंगा — 8,586 मी., नंदा देवी — 7,816 मी.), मध्य में सिंधु–गंगा–ब्रह्मपुत्र का उपजाऊ विशाल मैदान, तथा दक्षिण में प्राचीन प्रायद्वीपीय पठार (विंध्याचल, सतपुड़ा की धूपगढ़ — 1,350 मी., पश्चिमी घाट की अनाइमुडी — 2,695 मी., नीलगिरि की डोडाबेटा — 2,637 मी. और पूर्वी घाट की महेंद्रगिरि) शामिल हैं। कर्क रेखा (23½° उत्तरी अक्षांश) भारत के आठ राज्यों (गुजरात, राजस्थान, मध्य प्रदेश, छत्तीसगढ़, झारखंड, पश्चिम बंगाल, त्रिपुरा और मिज़ोरम) से होकर गुज़रती है।
+    </p>
+    <p>
+      राजस्थान को मुख्य रूप से चार भौतिक विभागों में बाँटा जाता है: <strong>पश्चिमी थार मरुस्थल</strong> (61.11% क्षेत्रफल, जहाँ इंदिरा गांधी नहर परियोजना ने सूरतगढ़ व श्रीगंगानगर क्षेत्र को हरा-भरा बनाया है), <strong>अरावली पर्वतीय प्रदेश</strong> (विश्व की प्राचीनतम अवशिष्ट वलित पर्वतमाला), <strong>पूर्वी मैदानी प्रदेश</strong> (चंबल, बनास व माही बेसिन — जहाँ माही नदी कर्क रेखा को दो बार काटती है) तथा <strong>दक्षिण-पूर्वी हाड़ौती का पठार</strong> (काली मिट्टी व मुकंदरा हिल्स)। अरावली की प्रमुख चोटियों का अवरोही क्रम इस प्रकार है: <strong>गुरु शिखर (1,722 मी., सिरोही) &gt; सेर (1,597 मी.) &gt; देलवाड़ा (1,442 मी.) &gt; जरगा (1,431 मी., उदयपुर) &gt; अचलगढ़ (1,380 मी.) &gt; कुंभलगढ़ (1,224 मी.) &gt; रघुनाथगढ़ (1,055 मी., उत्तरी अरावली की सर्वोच्च) &gt; खो (920 मी., जयपुर) &gt; तारागढ़ (873 मी., मध्य अरावली)</strong>।
+    </p>
+
+    <h2>4. अन्य विस्तृत मानचित्र एवं अध्ययन पृष्ठ</h2>
+    <div class="portal-links">
+      <a href="index.html">🏠 मुख्य भूगोल एटलस</a>
+      <a href="rajasthan_forts.html">🏰 राजस्थान के 22 किले (SVG)</a>
+      <a href="rajasthan_rivers.html">🌊 राजस्थान की नदियाँ व झीलें</a>
+      <a href="aravalli_passes.html">⛰️ अरावली चोटियाँ व दर्रे</a>
+      <a href="india_passes_rivers.html">🇮🇳 भारत के दर्रे व नदियाँ</a>
+      <a href="world_currents_deserts.html">🌍 विश्व जलधाराएँ व मरुस्थल</a>
+      <a href="pressure_belts.html">🌀 वायुदाब पेटियाँ</a>
+      <a href="psychology_theories.html">🧠 शिक्षा मनोविज्ञान</a>
+      <a href="current_affairs.html">📰 करंट अफेयर्स</a>
+      <a href="about.html">ℹ️ हमारे बारे में</a>
+      <a href="privacy.html">🔒 गोपनीयता नीति</a>
+    </div>
+    <p style="margin-top:20px; font-size:0.8rem; color:#94a3b8; border-top:1px solid rgba(56,189,248,0.18); padding-top:12px;">
+      © 2026 भूगोल एटलस (Bhoogol Atlas) • संकलन एवं निर्माण: <strong>भवानी शंकर</strong> (सूरतगढ़, राजस्थान) • संपर्क: pawanrawat8505@gmail.com
+    </p>
+  </main>
+
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
@@ -677,11 +879,13 @@
     // =========================================================================
     const wrap = document.getElementById('canvas-wrap');
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 350);
+    const heroW = () => wrap.clientWidth || window.innerWidth;
+    const heroH = () => wrap.clientHeight || window.innerHeight;
+    const camera = new THREE.PerspectiveCamera(45, heroW() / heroH(), 0.1, 350);
     let camDistance = 2.95, targetCamDistance = 2.95;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(heroW(), heroH());
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x01040c, 1);
     wrap.appendChild(renderer.domElement);
@@ -992,8 +1196,8 @@
     });
 
     window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      camera.aspect = heroW() / heroH(); camera.updateProjectionMatrix();
+      renderer.setSize(heroW(), heroH());
     });
 
     // Animation Loop
